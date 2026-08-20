@@ -24,9 +24,9 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
     }
     window.scrollTo(0, 0)
   })
-  const portfolioImages = page.locator('.portfolio-visual img')
+  const portfolioImages = page.locator('.case-media img')
   await portfolioImages.first().scrollIntoViewIfNeeded()
-  await page.waitForFunction(() => Array.from(document.querySelectorAll('.portfolio-visual img')).every((image) => image.complete && image.naturalWidth > 0))
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('.case-media img')).every((image) => image.complete && image.naturalWidth > 0))
   await page.waitForTimeout(500)
   await page.locator('.reveal').evaluateAll((elements) => elements.forEach((element) => element.classList.add('is-visible')))
   await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled' })
@@ -45,9 +45,40 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   if ((await page.locator('.contact-form [required]').count()) !== 3) failures.push(`${name}: expected 3 simple required fields`)
   if (viewport.width <= 800 && !(await page.locator('.mobile-sticky-cta').isVisible())) failures.push(`${name}: mobile sticky CTA missing`)
 
-  if ((await portfolioImages.count()) !== 3) failures.push(`${name}: portfolio image set incomplete`)
+  if ((await portfolioImages.count()) !== 2) failures.push(`${name}: portfolio should contain exactly desktop and mobile screenshots`)
   for (let index = 0; index < await portfolioImages.count(); index += 1) {
     if (!(await portfolioImages.nth(index).evaluate((image) => image.complete && image.naturalWidth > 0))) failures.push(`${name}: portfolio image ${index + 1} did not load`)
+  }
+
+  const portfolioLayout = await page.evaluate(() => {
+    const section = document.querySelector('#portfolio')
+    const copy = document.querySelector('.case-copy')
+    const desktop = document.querySelector('.portfolio-desktop-frame')
+    const mobile = document.querySelector('.portfolio-mobile-frame')
+    const images = Array.from(document.querySelectorAll('.case-media img'))
+    if (!section || !copy || !desktop || !mobile) return null
+    const sectionRect = section.getBoundingClientRect()
+    const copyRect = copy.getBoundingClientRect()
+    const desktopRect = desktop.getBoundingClientRect()
+    const mobileRect = mobile.getBoundingClientRect()
+    const overlapWidth = Math.max(0, Math.min(desktopRect.right, mobileRect.right) - Math.max(desktopRect.left, mobileRect.left))
+    return {
+      section: { top: sectionRect.top, bottom: sectionRect.bottom },
+      copy: { top: copyRect.top, bottom: copyRect.bottom },
+      desktop: { top: desktopRect.top, right: desktopRect.right, bottom: desktopRect.bottom, left: desktopRect.left, width: desktopRect.width },
+      mobile: { top: mobileRect.top, right: mobileRect.right, bottom: mobileRect.bottom, left: mobileRect.left },
+      overlapRatio: overlapWidth / desktopRect.width,
+      aspectRatios: images.map((image) => ({ natural: image.naturalWidth / image.naturalHeight, rendered: image.clientWidth / image.clientHeight })),
+    }
+  })
+  if (!portfolioLayout) failures.push(`${name}: portfolio layout missing`)
+  else {
+    if (portfolioLayout.copy.top < portfolioLayout.section.top - 1 || portfolioLayout.copy.bottom > portfolioLayout.section.bottom + 1) failures.push(`${name}: portfolio text is clipped`)
+    if (portfolioLayout.desktop.top < portfolioLayout.section.top - 1 || portfolioLayout.desktop.bottom > portfolioLayout.section.bottom + 1) failures.push(`${name}: desktop screenshot is clipped`)
+    if (portfolioLayout.mobile.top < portfolioLayout.section.top - 1 || portfolioLayout.mobile.bottom > portfolioLayout.section.bottom + 1) failures.push(`${name}: mobile screenshot is clipped`)
+    if (portfolioLayout.aspectRatios.some(({ natural, rendered }) => Math.abs(natural - rendered) > 0.015)) failures.push(`${name}: portfolio image aspect ratio changed`)
+    if (viewport.width > 800 && portfolioLayout.overlapRatio > 0.15) failures.push(`${name}: desktop overlap exceeds 15%`)
+    if (viewport.width <= 800 && portfolioLayout.mobile.top < portfolioLayout.desktop.bottom) failures.push(`${name}: mobile portfolio screenshots overlap`)
   }
 
   if (fullChecks) {
@@ -87,10 +118,13 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   await context.close()
 }
 
-await inspect('desktop-1440x900', { width: 1440, height: 900 }, '/tmp/blackvolt-v4-desktop.png', true)
-await inspect('mobile-375x812', { width: 375, height: 812 }, '/tmp/blackvolt-v4-mobile-375.png')
-await inspect('mobile-390x844', { width: 390, height: 844 }, '/tmp/blackvolt-v4-mobile-390.png', true)
-await inspect('mobile-430x932', { width: 430, height: 932 }, '/tmp/blackvolt-v4-mobile-430.png')
+await inspect('desktop-1920x1080', { width: 1920, height: 1080 }, '/tmp/blackvolt-portfolio-1920.png')
+await inspect('desktop-1440x900', { width: 1440, height: 900 }, '/tmp/blackvolt-portfolio-1440.png', true)
+await inspect('desktop-1366x768', { width: 1366, height: 768 }, '/tmp/blackvolt-portfolio-1366.png')
+await inspect('desktop-1280x720', { width: 1280, height: 720 }, '/tmp/blackvolt-portfolio-1280.png')
+await inspect('mobile-430x932', { width: 430, height: 932 }, '/tmp/blackvolt-portfolio-430.png')
+await inspect('mobile-390x844', { width: 390, height: 844 }, '/tmp/blackvolt-portfolio-390.png', true)
+await inspect('mobile-375x812', { width: 375, height: 812 }, '/tmp/blackvolt-portfolio-375.png')
 
 const context404 = await browser.newContext({ viewport: { width: 1024, height: 768 } })
 const page404 = await context404.newPage()

@@ -64,10 +64,10 @@ export const translations = {
       note: 'Рекламный бюджет оплачивается отдельно. Мы не обещаем гарантированную прибыль — отвечаем за настройку, измерение и улучшение кампаний.',
     },
     caseStudy: {
-      eyebrow: 'PORTFOLIO / LIVE PROJECT', title: 'Andrew Stone', type: 'Строительная компания',
-      taskLabel: 'Задача', task: 'Создать современное digital-представительство компании и показать услуги и выполненные работы.',
-      doneLabel: 'Сделано', done: ['Корпоративный сайт', 'Структура услуг', 'Портфолио', 'Мобильная версия', 'Контакты и заявки'],
-      link: 'Посмотреть live project', imageAlt: 'Реальный сайт строительной компании Andrew Stone',
+      eyebrow: 'LIVE PROJECT', title: 'ANDREW STONE',
+      taskLabel: 'Задача', task: 'Создать современное digital-представительство строительной компании и понятно показать услуги и выполненные работы.',
+      doneLabel: 'Сделано', done: ['корпоративный сайт', 'структура услуг', 'портфолио', 'мобильная версия', 'контакты и заявки'],
+      link: 'Открыть andrystone.com', imageAlt: 'Реальный desktop-сайт строительной компании Andrew Stone',
     },
     packages: {
       eyebrow: 'ГОТОВЫЕ РЕШЕНИЯ', title: 'Готовые варианты запуска',
@@ -184,10 +184,10 @@ export const translations = {
       note: 'Advertising budget is paid separately. We do not promise guaranteed profit — we are responsible for setup, measurement, and campaign improvement.',
     },
     caseStudy: {
-      eyebrow: 'PORTFOLIO / LIVE PROJECT', title: 'Andrew Stone', type: 'Construction company',
-      taskLabel: 'Task', task: 'Create a modern digital presence for the company and present its services and completed work.',
-      doneLabel: 'Delivered', done: ['Corporate website', 'Service structure', 'Portfolio', 'Mobile version', 'Contacts and enquiries'],
-      link: 'View live project', imageAlt: 'The real Andrew Stone construction company website',
+      eyebrow: 'LIVE PROJECT', title: 'ANDREW STONE',
+      taskLabel: 'Task', task: 'Create a modern digital presence for a construction company and clearly present its services and completed work.',
+      doneLabel: 'Delivered', done: ['corporate website', 'service structure', 'portfolio', 'mobile version', 'contacts and enquiries'],
+      link: 'Open andrystone.com', imageAlt: 'The real Andrew Stone construction company desktop website',
     },
     packages: {
       eyebrow: 'READY SOLUTIONS', title: 'Ready launch options',
