@@ -1,5 +1,7 @@
 BLACKVOLT.DEV — MASTER PROJECT BRIEF
 
+ВАЖНО: документ сохранён как исторический проектный brief. Единственный актуальный источник числовых цен — src/config/pricing.ts; цены в документации намеренно не дублируются.
+
 Ты работаешь над НОВЫМ коммерческим проектом технологического агентства BlackVolt.
 
 0. ГЛАВНОЕ ПРАВИЛО
@@ -156,7 +158,7 @@ EMAIL ПОКА НЕТ.
 4. показать первый реальный кейс;
 5. привести человека к WhatsApp / Telegram;
 6. объяснить преимущества автоматизации;
-7. продавать решения стоимостью приблизительно €300–€2,000+.
+7. продавать решения стоимостью приблизительно см. src/config/pricing.ts–см. src/config/pricing.ts.
 
 6. DESIGN DIRECTION
 
@@ -326,7 +328,7 @@ Telegram / WhatsApp
 
 14. WEBSITES
 
-Landing Page — от €300
+Landing Page — от см. src/config/pricing.ts
 
 Одностраничный сайт для одной услуги, продукта или рекламной кампании.
 
@@ -344,7 +346,7 @@ Landing Page — от €300
 - analytics;
 - basic SEO.
 
-Business Website — от €550
+Business Website — от см. src/config/pricing.ts
 
 Полноценный сайт компании.
 
@@ -355,7 +357,7 @@ Business Website — от €550
 - Portfolio;
 - Contact.
 
-Premium Website — от €850
+Premium Website — от см. src/config/pricing.ts
 
 Для проектов, где необходимы:
 - индивидуальный UX/UI;
@@ -365,7 +367,7 @@ Premium Website — от €850
 - integrations;
 - custom components.
 
-E-commerce — от €1,200
+E-commerce — от см. src/config/pricing.ts
 
 Стоимость зависит от:
 - количества товаров;
@@ -377,7 +379,7 @@ E-commerce — от €1,200
 
 15. TELEGRAM BOTS
 
-Basic Telegram Bot — от €200
+Basic Telegram Bot — от см. src/config/pricing.ts
 
 Функции:
 - меню;
@@ -387,7 +389,7 @@ Basic Telegram Bot — от €200
 - простая заявка;
 - уведомление владельцу.
 
-Business Telegram Bot — от €350
+Business Telegram Bot — от см. src/config/pricing.ts
 
 Дополнительно:
 - формы;
@@ -398,7 +400,7 @@ Business Telegram Bot — от €350
 - notifications;
 - admin functions.
 
-Advanced Telegram Bot — от €600
+Advanced Telegram Bot — от см. src/config/pricing.ts
 
 Возможны:
 - CRM;
@@ -410,7 +412,7 @@ Advanced Telegram Bot — от €600
 
 16. WHATSAPP
 
-WhatsApp Business Setup — от €100
+WhatsApp Business Setup — от см. src/config/pricing.ts
 
 Может включать:
 - business profile;
@@ -420,7 +422,7 @@ WhatsApp Business Setup — от €100
 - greetings;
 - contact structure.
 
-WhatsApp Bot / Automation — от €300
+WhatsApp Bot / Automation — от см. src/config/pricing.ts
 
 Может:
 - отвечать;
@@ -437,17 +439,17 @@ WhatsApp Bot / Automation — от €300
 
 рассчитываются индивидуально.
 
-НЕ публиковать фиксированную цену €600 для Advanced WhatsApp.
+НЕ публиковать фиксированную цену см. src/config/pricing.ts для Advanced WhatsApp.
 
 Сторонние официальные сервисы/API оплачиваются клиентом отдельно.
 
 17. AI & AUTOMATION
 
-AI FAQ Assistant — от €350
+AI FAQ Assistant — от см. src/config/pricing.ts
 
 AI отвечает на вопросы по информации компании.
 
-AI Business Assistant — от €600
+AI Business Assistant — от см. src/config/pricing.ts
 
 Может:
 - консультировать;
@@ -456,7 +458,7 @@ AI Business Assistant — от €600
 - рекомендовать услугу;
 - передавать менеджеру.
 
-Custom Business Automation — от €500
+Custom Business Automation — от см. src/config/pricing.ts
 
 Индивидуальные процессы:
 - передача данных;
@@ -466,7 +468,7 @@ Custom Business Automation — от €500
 
 18. API
 
-Простая API-интеграция — от €100
+Простая API-интеграция — от см. src/config/pricing.ts
 
 Объяснить простым языком:
 
@@ -484,7 +486,7 @@ API
 
 19. CRM
 
-CRM Integration — от €200
+CRM Integration — от см. src/config/pricing.ts
 
 Объяснить:
 
@@ -504,9 +506,9 @@ Sale
 
 20. GOOGLE BUSINESS
 
-Google Business Profile — от €100
+Google Business Profile — от см. src/config/pricing.ts
 
-Полная оптимизация Google Business — от €150
+Полная оптимизация Google Business — от см. src/config/pricing.ts
 
 Объяснить пользу для локального бизнеса:
 - Google Search;
@@ -518,7 +520,7 @@ Google Business Profile — от €100
 
 21. SEO
 
-Basic SEO — от €120
+Basic SEO — от см. src/config/pricing.ts
 
 Возможные работы:
 - title;
@@ -530,7 +532,7 @@ Basic SEO — от €120
 - structured metadata;
 - basic keyword structure.
 
-Local SEO — от €200 / месяц
+Local SEO — от см. src/config/pricing.ts / месяц
 
 Для бизнеса, который хочет получать клиентов из своего города/региона.
 
@@ -538,17 +540,17 @@ Local SEO — от €200 / месяц
 
 Facebook + Instagram.
 
-Setup — от €150
+Setup — от см. src/config/pricing.ts
 
-Campaign Launch — от €200
+Campaign Launch — от см. src/config/pricing.ts
 
-Monthly Management — от €250 / месяц
+Monthly Management — от см. src/config/pricing.ts / месяц
 
 или:
 15% рекламного бюджета
 
 но минимум:
-€250 / месяц
+см. src/config/pricing.ts / месяц
 
 Рекламный бюджет клиент оплачивает отдельно.
 
@@ -561,15 +563,15 @@ BlackVolt не продаёт лайки.
 
 23. GOOGLE ADS
 
-Setup / Launch — от €200
+Setup / Launch — от см. src/config/pricing.ts
 
-Monthly Management — от €250 / месяц
+Monthly Management — от см. src/config/pricing.ts / месяц
 
 или:
 15% рекламного бюджета
 
 минимум:
-€250 / месяц
+см. src/config/pricing.ts / месяц
 
 Advertising budget оплачивается отдельно.
 
@@ -592,19 +594,19 @@ Advertising budget оплачивается отдельно.
 
 25. AD CREATIVES
 
-1 creative — от €30
-5 creatives — €100
-10 creatives — €180
+1 creative — от см. src/config/pricing.ts
+5 creatives — см. src/config/pricing.ts
+10 creatives — см. src/config/pricing.ts
 
 26. ANALYTICS
 
-Analytics Setup — от €100
+Analytics Setup — от см. src/config/pricing.ts
 
 Marketing Dashboard:
-- настройка от €100
-- сопровождение от €50 / месяц
+- настройка от см. src/config/pricing.ts
+- сопровождение от см. src/config/pricing.ts / месяц
 
-Advertising / Funnel Audit — от €100
+Advertising / Funnel Audit — от см. src/config/pricing.ts
 
 Объяснить коротко термины:
 
@@ -622,17 +624,17 @@ ROI — общая окупаемость вложений.
 
 27. SUPPORT
 
-Basic Support — €50 / месяц
+Basic Support — см. src/config/pricing.ts / месяц
 
-Business Support — €100 / месяц
+Business Support — см. src/config/pricing.ts / месяц
 
-Premium Support — от €150 / месяц
+Premium Support — от см. src/config/pricing.ts / месяц
 
-Technical Website Audit — от €100
+Technical Website Audit — от см. src/config/pricing.ts
 
 28. DIGITAL AUDIT
 
-Digital Audit + Strategy — €100–200
+Digital Audit + Strategy — см. src/config/pricing.ts–200
 
 Может включать анализ:
 - сайта;
@@ -652,7 +654,7 @@ Digital Audit + Strategy — €100–200
 
 Цены хранятся централизованно.
 
-START — от €450
+START — от см. src/config/pricing.ts
 
 Включает:
 - Landing Page;
@@ -661,7 +663,7 @@ START — от €450
 - basic SEO;
 - analytics.
 
-BUSINESS — от €750
+BUSINESS — от см. src/config/pricing.ts
 
 - Business Website;
 - WhatsApp;
@@ -670,7 +672,7 @@ BUSINESS — от €750
 - Basic SEO;
 - Analytics.
 
-LEAD GENERATION — от €950 + рекламный бюджет
+LEAD GENERATION — от см. src/config/pricing.ts + рекламный бюджет
 
 - Landing;
 - Meta Ads setup;
@@ -679,7 +681,7 @@ LEAD GENERATION — от €950 + рекламный бюджет
 - WhatsApp;
 - lead system.
 
-BUSINESS AUTOMATION — от €1,300
+BUSINESS AUTOMATION — от см. src/config/pricing.ts
 
 - website;
 - Telegram или WhatsApp bot;
@@ -688,7 +690,7 @@ BUSINESS AUTOMATION — от €1,300
 - analytics;
 - SEO.
 
-FULL DIGITAL — от €1,800 + рекламный бюджет
+FULL DIGITAL — от см. src/config/pricing.ts + рекламный бюджет
 
 Комплексный запуск:
 - Premium Website;
@@ -717,7 +719,7 @@ src/config/pricing.ts
 
 Все страницы и компоненты должны получать цены из него.
 
-Если Landing Page меняется с €300 на €400, пользователь должен поменять цену в ОДНОМ месте.
+Если Landing Page меняется с см. src/config/pricing.ts на см. src/config/pricing.ts пользователь должен поменять цену в ОДНОМ месте.
 
 То же правило:
 - contacts;
@@ -1075,45 +1077,45 @@ andrystone.com
 
 Финальный список:
 
-Landing Page — от €300
-Business Website — от €550
-Premium Website — от €850
-E-commerce — от €1,200
-Basic Telegram Bot — от €200
-Business Telegram Bot — от €350
-Advanced Telegram Bot — от €600
-WhatsApp Business Setup — от €100
-WhatsApp Bot / Automation — от €300
-AI FAQ Assistant — от €350
-AI Business Assistant — от €600
-Custom Automation — от €500
-API — от €100
-CRM — от €200
-Google Business — от €100
-Google Business Full Optimization — от €150
-Basic SEO — от €120
-Local SEO — от €200/month
-Meta Ads Setup — от €150
-Meta Campaign Launch — от €200
-Meta Management — от €250/month или 15%, минимум €250
-Google Ads Setup — от €200
-Google Ads Management — от €250/month или 15%, минимум €250
-1 Creative — от €30
-5 Creatives — €100
-10 Creatives — €180
-Analytics Setup — от €100
-Dashboard — от €100 + от €50/month
-Advertising/Funnel Audit — от €100
-Technical Website Audit — от €100
-Basic Support — €50/month
-Business Support — €100/month
-Premium Support — от €150/month
-Digital Audit + Strategy — €100–200
-START — от €450
-BUSINESS — от €750
-LEAD GENERATION — от €950 + advertising budget
-BUSINESS AUTOMATION — от €1,300
-FULL DIGITAL — от €1,800 + advertising budget
+Landing Page — от см. src/config/pricing.ts
+Business Website — от см. src/config/pricing.ts
+Premium Website — от см. src/config/pricing.ts
+E-commerce — от см. src/config/pricing.ts
+Basic Telegram Bot — от см. src/config/pricing.ts
+Business Telegram Bot — от см. src/config/pricing.ts
+Advanced Telegram Bot — от см. src/config/pricing.ts
+WhatsApp Business Setup — от см. src/config/pricing.ts
+WhatsApp Bot / Automation — от см. src/config/pricing.ts
+AI FAQ Assistant — от см. src/config/pricing.ts
+AI Business Assistant — от см. src/config/pricing.ts
+Custom Automation — от см. src/config/pricing.ts
+API — от см. src/config/pricing.ts
+CRM — от см. src/config/pricing.ts
+Google Business — от см. src/config/pricing.ts
+Google Business Full Optimization — от см. src/config/pricing.ts
+Basic SEO — от см. src/config/pricing.ts
+Local SEO — от см. src/config/pricing.ts/month
+Meta Ads Setup — от см. src/config/pricing.ts
+Meta Campaign Launch — от см. src/config/pricing.ts
+Meta Management — от см. src/config/pricing.ts/month или 15%, минимум см. src/config/pricing.ts
+Google Ads Setup — от см. src/config/pricing.ts
+Google Ads Management — от см. src/config/pricing.ts/month или 15%, минимум см. src/config/pricing.ts
+1 Creative — от см. src/config/pricing.ts
+5 Creatives — см. src/config/pricing.ts
+10 Creatives — см. src/config/pricing.ts
+Analytics Setup — от см. src/config/pricing.ts
+Dashboard — от см. src/config/pricing.ts + от см. src/config/pricing.ts/month
+Advertising/Funnel Audit — от см. src/config/pricing.ts
+Technical Website Audit — от см. src/config/pricing.ts
+Basic Support — см. src/config/pricing.ts/month
+Business Support — см. src/config/pricing.ts/month
+Premium Support — от см. src/config/pricing.ts/month
+Digital Audit + Strategy — см. src/config/pricing.ts–200
+START — от см. src/config/pricing.ts
+BUSINESS — от см. src/config/pricing.ts
+LEAD GENERATION — от см. src/config/pricing.ts + advertising budget
+BUSINESS AUTOMATION — от см. src/config/pricing.ts
+FULL DIGITAL — от см. src/config/pricing.ts + advertising budget
 
 49. DOCUMENTATION
 
@@ -1269,7 +1271,7 @@ Future
 
 ГЛАВНЫЙ КРИТЕРИЙ
 
-BlackVolt должен выглядеть как реальная технологическая компания, которой владелец бизнеса готов доверить проект стоимостью €500–€2,000+.
+BlackVolt должен выглядеть как реальная технологическая компания, которой владелец бизнеса готов доверить проект стоимостью см. src/config/pricing.ts–см. src/config/pricing.ts.
 
 Это должен быть:
 

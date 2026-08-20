@@ -201,20 +201,12 @@ export const serviceCategories: ServiceCategory[] = [
     intro: l('Настраиваем путь от рекламы до измеримой заявки — не продаём лайки.', 'We build a measurable path from advertising to enquiry — we do not sell likes.'),
     services: [
       {
-        id: 'meta-setup', title: l('Meta Ads Setup', 'Meta Ads Setup'), price: 'metaSetup',
-        what: l('Подготовка рекламной инфраструктуры Facebook и Instagram.', 'Preparation of Facebook and Instagram advertising infrastructure.'),
+        id: 'meta-setup', title: l('Meta Ads Setup + Launch', 'Meta Ads Setup + Launch'), price: 'metaSetup',
+        what: l('Подготовка инфраструктуры и запуск рекламной кампании Facebook и Instagram.', 'Preparation of the infrastructure and launch of a Facebook and Instagram campaign.'),
         how: l('Проверяем аккаунты, события, аудитории и базовую структуру измерения.', 'We check accounts, events, audiences, and the basic measurement structure.'),
         outcome: l('Корректную основу для запуска и анализа кампаний.', 'A correct foundation for campaign launch and analysis.'),
         fit: l('Бизнесу перед первым запуском или после проблемной настройки.', 'Businesses before their first launch or after a problematic setup.'),
         includes: [l('Аккаунты и доступы', 'Accounts and access'), l('Tracking', 'Tracking'), l('Аудитории', 'Audiences'), l('Структура кампаний', 'Campaign structure')],
-      },
-      {
-        id: 'meta-launch', title: l('Meta Campaign Launch', 'Meta Campaign Launch'), price: 'metaLaunch',
-        what: l('Подготовка и запуск рекламной кампании Facebook + Instagram.', 'Preparation and launch of a Facebook + Instagram campaign.'),
-        how: l('Формируем гипотезы, объявления, аудитории и понятные цели конверсии.', 'We define hypotheses, ads, audiences, and clear conversion goals.'),
-        outcome: l('Запущенную кампанию с прозрачной логикой и измерением.', 'A launched campaign with clear logic and measurement.'),
-        fit: l('Проектам с готовым предложением и посадочной страницей.', 'Projects with a ready offer and landing destination.'),
-        includes: [l('Стратегия запуска', 'Launch strategy'), l('Аудитории', 'Audiences'), l('Объявления', 'Ads'), l('Conversion tracking', 'Conversion tracking')],
       },
       {
         id: 'meta-management', title: l('Meta Ads Management', 'Meta Ads Management'), price: 'metaManagement',
@@ -269,8 +261,8 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
-    id: 'analytics', index: '06', title: l('Аналитика, аудит и поддержка', 'Analytics, Audits & Support'),
-    intro: l('Делаем путь клиента видимым, находим слабые места и поддерживаем систему после запуска.', 'We make the customer journey visible, find weak points, and support the system after launch.'),
+    id: 'analytics', index: '06', title: l('Аналитика и аудит', 'Analytics & Audits'),
+    intro: l('Делаем путь клиента видимым и находим слабые места системы.', 'We make the customer journey visible and find weak points in the system.'),
     services: [
       {
         id: 'analytics-setup', title: l('Analytics Setup', 'Analytics Setup'), price: 'analyticsSetup',
@@ -279,14 +271,6 @@ export const serviceCategories: ServiceCategory[] = [
         outcome: l('Понимание, откуда приходят обращения и что делают пользователи.', 'Clarity on where enquiries come from and what users do.'),
         fit: l('Любому бизнесу, который привлекает клиентов онлайн.', 'Any business acquiring customers online.'),
         includes: [l('События', 'Events'), l('Конверсии', 'Conversions'), l('Источники', 'Sources'), l('Проверка данных', 'Data validation')],
-      },
-      {
-        id: 'dashboard', title: l('Marketing Dashboard', 'Marketing Dashboard'), price: 'dashboardSetup', extraPrice: 'dashboardSupport',
-        what: l('Единый экран с ключевыми маркетинговыми показателями.', 'A single view of key marketing metrics.'),
-        how: l('Собираем данные из доступных источников и показываем только полезные показатели.', 'We combine available data sources and display only useful metrics.'),
-        outcome: l('Быстрый обзор расходов, заявок и эффективности каналов.', 'A quick view of spend, enquiries, and channel effectiveness.'),
-        fit: l('Владельцам и маркетинговым командам с несколькими каналами.', 'Owners and marketing teams using several channels.'),
-        includes: [l('Источники данных', 'Data sources'), l('Ключевые метрики', 'Key metrics'), l('Визуализация', 'Visualisation'), l('Сопровождение по необходимости', 'Optional ongoing support')],
       },
       {
         id: 'funnel-audit', title: l('Advertising / Funnel Audit', 'Advertising / Funnel Audit'), price: 'funnelAudit',
@@ -303,39 +287,6 @@ export const serviceCategories: ServiceCategory[] = [
         outcome: l('Понятный технический список исправлений по приоритету.', 'A clear, prioritised technical fix list.'),
         fit: l('Существующим сайтам перед рекламой, SEO или редизайном.', 'Existing websites before advertising, SEO, or redesign.'),
         includes: [l('Performance', 'Performance'), l('Mobile', 'Mobile'), l('SEO basics', 'SEO basics'), l('Ошибки и риски', 'Errors and risks')],
-      },
-      {
-        id: 'support-basic', title: l('Basic Support', 'Basic Support'), price: 'supportBasic',
-        what: l('Базовое сопровождение небольшого сайта после запуска.', 'Basic post-launch support for a small website.'),
-        how: l('Обрабатываем согласованный объём мелких обновлений и технических вопросов.', 'We handle an agreed amount of small updates and technical questions.'),
-        outcome: l('Рабочий сайт и понятный канал технической помощи.', 'A maintained website and a clear technical support channel.'),
-        fit: l('Небольшим проектам с редкими изменениями.', 'Small projects with occasional changes.'),
-        includes: [l('Мелкие обновления', 'Small updates'), l('Технические вопросы', 'Technical questions'), l('Контроль доступности', 'Availability checks')],
-      },
-      {
-        id: 'support-business', title: l('Business Support', 'Business Support'), price: 'supportBusiness',
-        what: l('Регулярное сопровождение бизнес-сайта и его интеграций.', 'Regular support for a business website and its integrations.'),
-        how: l('Планируем обновления, проверяем ключевые функции и решаем текущие задачи.', 'We plan updates, check key functions, and resolve ongoing tasks.'),
-        outcome: l('Предсказуемую поддержку digital-системы.', 'Predictable support for the digital system.'),
-        fit: l('Компаниям с регулярными изменениями контента и функций.', 'Companies with regular content and functionality updates.'),
-        includes: [l('Обновления', 'Updates'), l('Проверки', 'Checks'), l('Интеграции', 'Integrations'), l('Приоритетная связь', 'Priority communication')],
-      },
-      {
-        id: 'support-premium', title: l('Premium Support', 'Premium Support'), price: 'supportPremium',
-        what: l('Расширенное сопровождение сложной digital-инфраструктуры.', 'Extended support for more complex digital infrastructure.'),
-        how: l('Формируем индивидуальный объём мониторинга, улучшений и реакции на задачи.', 'We define a custom scope for monitoring, improvements, and response.'),
-        outcome: l('Постоянный технический партнёр для развития системы.', 'An ongoing technical partner for system development.'),
-        fit: l('Проектам с несколькими каналами, автоматизациями и интеграциями.', 'Projects with several channels, automations, and integrations.'),
-        includes: [l('Индивидуальный SLA', 'Custom SLA'), l('Мониторинг', 'Monitoring'), l('Улучшения', 'Improvements'), l('Приоритетные задачи', 'Priority tasks')],
-      },
-      {
-        id: 'digital-audit', title: l('Digital Audit + Strategy', 'Digital Audit + Strategy'), price: 'digitalAudit',
-        what: l('Комплексный разбор текущего digital-присутствия и возможностей роста.', 'A complete review of the current digital presence and growth opportunities.'),
-        how: l('Анализируем сайт, соцсети, Google, рекламу, SEO, конкурентов, путь клиента и автоматизацию.', 'We analyse the website, social media, Google, ads, SEO, competitors, customer journey, and automation.'),
-        outcome: l('Приоритетный план действий, основанный на текущей ситуации бизнеса.', 'A prioritised action plan based on the business’s current situation.'),
-        fit: l('Бизнесу, которому нужно понять, с чего начать и куда инвестировать.', 'Businesses needing clarity on where to start and invest.'),
-        includes: [l('Digital presence', 'Digital presence'), l('Customer journey', 'Customer journey'), l('Конкуренты', 'Competitors'), l('План развития', 'Development plan')],
-        note: l('Возможность зачесть аудит в большой проект обсуждается индивидуально и не является автоматической.', 'Crediting the audit toward a larger project may be discussed individually and is not automatic.'),
       },
     ],
   },

@@ -4,9 +4,9 @@ import type { Translation } from '../i18n/translations'
 type PriceItem = { key: PricingKey; extra?: PricingKey }
 const groupPrices: PriceItem[][] = [
   [{ key: 'googleBusiness' }, { key: 'googleBusinessFull' }, { key: 'basicSeo' }, { key: 'localSeo' }],
-  [{ key: 'api' }, { key: 'crm' }, { key: 'analyticsSetup' }, { key: 'dashboardSetup', extra: 'dashboardSupport' }],
-  [{ key: 'creativeOne' }, { key: 'creativeFive' }, { key: 'creativeTen' }, { key: 'supportBasic' }, { key: 'supportBusiness' }, { key: 'supportPremium' }],
-  [{ key: 'digitalAudit' }, { key: 'technicalAudit' }],
+  [{ key: 'api' }, { key: 'crm' }, { key: 'analyticsSetup' }],
+  [{ key: 'creativeOne' }, { key: 'creativeFive' }, { key: 'creativeTen' }],
+  [{ key: 'funnelAudit' }, { key: 'technicalAudit' }],
 ]
 
 export function ExtrasSection({ locale, t }: { locale: Locale; t: Translation }) {

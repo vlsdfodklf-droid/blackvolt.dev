@@ -42,7 +42,7 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   if ((await page.locator('.need-card').count()) !== 4) failures.push(`${name}: expected 4 need cards`)
   if ((await page.locator('.website-card').count()) !== 3) failures.push(`${name}: expected 3 website options`)
   if ((await page.locator('.package-card').count()) !== 5) failures.push(`${name}: expected 5 packages`)
-  if ((await page.locator('.contact-form [required]').count()) !== 5) failures.push(`${name}: expected 5 simple required fields`)
+  if ((await page.locator('.contact-form [required]').count()) !== 3) failures.push(`${name}: expected 3 simple required fields`)
   if (viewport.width <= 800 && !(await page.locator('.mobile-sticky-cta').isVisible())) failures.push(`${name}: mobile sticky CTA missing`)
 
   if ((await portfolioImages.count()) !== 3) failures.push(`${name}: portfolio image set incomplete`)
@@ -59,6 +59,17 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
     for (const selector of ['a[href^="https://wa.me/"]', 'a[href^="https://t.me/"]', 'a[href="https://andrystone.com"]']) {
       if (!(await page.locator(selector).count())) failures.push(`${name}: missing external link ${selector}`)
     }
+    const ruText = await page.locator('body').textContent()
+    for (const price of ['от €250', 'от €400', 'от €650', 'от €850 + рекламный бюджет', 'от €1,200', 'от €1,800 + рекламный бюджет']) {
+      if (!ruText?.includes(price)) failures.push(`${name}: final RU price missing: ${price}`)
+    }
+    await page.evaluate(() => { window.open = (url) => { window.__blackvoltOpenedUrl = String(url); return null } })
+    await page.locator('input[name="name"]').fill('QA Test')
+    await page.locator('input[name="contact"]').fill('@qa_test')
+    await page.locator('select[name="need"]').selectOption({ index: 1 })
+    await page.locator('.contact-form button[type="submit"]').click()
+    const openedUrl = await page.evaluate(() => window.__blackvoltOpenedUrl)
+    if (!openedUrl?.startsWith('https://wa.me/') || !openedUrl.includes('QA%20Test') || !openedUrl.includes('%40qa_test')) failures.push(`${name}: WhatsApp form URL is incorrect`)
   }
 
   results.push({ name, viewport, pageHeight: dimensions.height, screenshot })
@@ -67,13 +78,19 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   await page.reload({ waitUntil: 'networkidle' })
   if ((await page.locator('html').getAttribute('lang')) !== 'en') failures.push(`${name}: language selection did not persist`)
   if (!(await page.locator('h1').first().textContent())?.includes('digital systems')) failures.push(`${name}: English hero content missing`)
+  if (fullChecks) {
+    const enText = await page.locator('body').textContent()
+    for (const price of ['from €250', 'from €400', 'from €650', 'from €850 + ad budget', 'from €1,200', 'from €1,800 + ad budget']) {
+      if (!enText?.includes(price)) failures.push(`${name}: final EN price missing: ${price}`)
+    }
+  }
   await context.close()
 }
 
-await inspect('desktop-1440x900', { width: 1440, height: 900 }, '/tmp/blackvolt-v3-desktop.png', true)
-await inspect('mobile-375x812', { width: 375, height: 812 }, '/tmp/blackvolt-v3-mobile-375.png')
-await inspect('mobile-390x844', { width: 390, height: 844 }, '/tmp/blackvolt-v3-mobile-390.png', true)
-await inspect('mobile-430x932', { width: 430, height: 932 }, '/tmp/blackvolt-v3-mobile-430.png')
+await inspect('desktop-1440x900', { width: 1440, height: 900 }, '/tmp/blackvolt-v4-desktop.png', true)
+await inspect('mobile-375x812', { width: 375, height: 812 }, '/tmp/blackvolt-v4-mobile-375.png')
+await inspect('mobile-390x844', { width: 390, height: 844 }, '/tmp/blackvolt-v4-mobile-390.png', true)
+await inspect('mobile-430x932', { width: 430, height: 932 }, '/tmp/blackvolt-v4-mobile-430.png')
 
 const context404 = await browser.newContext({ viewport: { width: 1024, height: 768 } })
 const page404 = await context404.newPage()

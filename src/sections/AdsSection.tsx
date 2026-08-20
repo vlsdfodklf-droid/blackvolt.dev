@@ -2,7 +2,7 @@ import { getPrice, type Locale, type PricingKey } from '../config/pricing'
 import type { Translation } from '../i18n/translations'
 
 const priceKeys: PricingKey[][] = [
-  ['metaSetup', 'metaLaunch', 'metaManagement'],
+  ['metaSetup', 'metaManagement'],
   ['googleAdsSetup', 'googleAdsManagement'],
 ]
 

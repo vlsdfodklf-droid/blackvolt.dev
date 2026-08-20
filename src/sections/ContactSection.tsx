@@ -15,10 +15,11 @@ export function ContactSection({ locale, t }: { locale: Locale; t: Translation }
     const lines = [
       t.contact.messageTitle, '',
       `${t.contact.fields.name}: ${data.get('name')}`,
-      `${t.contact.fields.business}: ${data.get('business')}`,
       `${t.contact.fields.need}: ${data.get('need')}`,
-      `${t.contact.fields.budget}: ${data.get('budget')}`,
-      `${t.contact.fields.comment}: ${data.get('comment')}`,
+      `${t.contact.fields.contact}: ${data.get('contact')}`,
+      `${t.contact.fields.business}: ${data.get('business') || '—'}`,
+      `${t.contact.fields.budget}: ${data.get('budget') || '—'}`,
+      `${t.contact.fields.comment}: ${data.get('comment') || '—'}`,
     ]
     setError('')
     window.open(`${siteConfig.contacts.whatsapp.url}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer')
@@ -42,10 +43,11 @@ export function ContactSection({ locale, t }: { locale: Locale; t: Translation }
           <div className="form-head"><span>FORM / 001</span><h3>{t.contact.formTitle}</h3></div>
           <div className="form-grid">
             <label><span>{t.contact.fields.name} *</span><input name="name" type="text" autoComplete="name" placeholder={t.contact.placeholders.name} required /></label>
-            <label><span>{t.contact.fields.business} *</span><input name="business" type="text" autoComplete="organization" placeholder={t.contact.placeholders.business} required /></label>
+            <label><span>{t.contact.fields.contact} *</span><input name="contact" type="text" autoComplete="email" placeholder={t.contact.placeholders.contact} required /></label>
             <label><span>{t.contact.fields.need} *</span><select name="need" defaultValue="" required><option value="" disabled>{t.contact.select}</option>{t.contact.needs.map((option) => <option value={option} key={option}>{option}</option>)}</select></label>
-            <label><span>{t.contact.fields.budget} *</span><select name="budget" defaultValue="" required><option value="" disabled>{t.contact.fields.budget}</option>{budgetRanges[locale].map((option) => <option value={option} key={option}>{option}</option>)}</select></label>
-            <label className="field-full"><span>{t.contact.fields.comment} *</span><textarea name="comment" rows={4} placeholder={t.contact.placeholders.comment} required /></label>
+            <label><span>{t.contact.fields.business}</span><input name="business" type="text" autoComplete="organization" placeholder={t.contact.placeholders.business} /></label>
+            <label className="field-full"><span>{t.contact.fields.budget}</span><select name="budget" defaultValue=""><option value="">{t.contact.fields.budget}</option>{budgetRanges[locale].map((option) => <option value={option} key={option}>{option}</option>)}</select></label>
+            <label className="field-full"><span>{t.contact.fields.comment}</span><textarea name="comment" rows={3} placeholder={t.contact.placeholders.comment} /></label>
           </div>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button button--primary form-submit" type="submit">{t.contact.submit}<ArrowIcon /></button>
