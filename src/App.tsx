@@ -7,12 +7,16 @@ import { NotFound } from './pages/NotFound'
 import { CaseStudySection } from './sections/CaseStudySection'
 import { ContactSection } from './sections/ContactSection'
 import { HeroSection } from './sections/HeroSection'
-import { MetricsFounderSection } from './sections/MetricsFounderSection'
+import { FounderSection } from './sections/MetricsFounderSection'
 import { PackagesSection } from './sections/PackagesSection'
 import { ProcessSection } from './sections/ProcessSection'
 import { ServicesSection } from './sections/ServicesSection'
-import { SystemSection } from './sections/SystemSection'
+import { JourneySection } from './sections/SystemSection'
 import { WhySection } from './sections/WhySection'
+import { WebsitesSection } from './sections/WebsitesSection'
+import { AutomationSection } from './sections/AutomationSection'
+import { AdsSection } from './sections/AdsSection'
+import { ExtrasSection } from './sections/ExtrasSection'
 
 const initialLocale = (): Locale => {
   const saved = localStorage.getItem('blackvolt-language')
@@ -57,15 +61,20 @@ export default function App() {
       <Header locale={locale} onLocaleChange={setLocale} t={t} />
       <main id="main">
         <HeroSection locale={locale} t={t} />
-        <SystemSection t={t} />
         <ServicesSection locale={locale} t={t} />
-        <PackagesSection locale={locale} t={t} />
+        <JourneySection t={t} />
+        <WebsitesSection locale={locale} t={t} />
+        <AutomationSection locale={locale} t={t} />
+        <AdsSection locale={locale} t={t} />
         <CaseStudySection t={t} />
+        <PackagesSection locale={locale} t={t} />
+        <ExtrasSection locale={locale} t={t} />
         <ProcessSection t={t} />
         <WhySection t={t} />
-        <MetricsFounderSection t={t} />
+        <FounderSection t={t} />
         <ContactSection locale={locale} t={t} />
       </main>
+      <a className="mobile-sticky-cta" href="#contact">{t.nav.cta}</a>
       <Footer t={t} />
     </>
   )

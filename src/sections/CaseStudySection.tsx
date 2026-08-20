@@ -1,30 +1,27 @@
 import { ArrowIcon } from '../components/ArrowIcon'
-import { SectionHeading } from '../components/SectionHeading'
 import { siteConfig } from '../config/site'
 import type { Translation } from '../i18n/translations'
+import desktopHome from '../assets/portfolio/andrew-stone/desktop-homepage.jpg'
+import desktopGallery from '../assets/portfolio/andrew-stone/desktop-gallery.jpg'
+import mobileHome from '../assets/portfolio/andrew-stone/mobile-homepage.jpg'
 
 export function CaseStudySection({ t }: { t: Translation }) {
   return (
-    <section className="section case-section" id="work">
+    <section className="section case-section" id="portfolio">
       <div className="container">
-        <SectionHeading eyebrow={t.caseStudy.eyebrow} title={t.caseStudy.title} />
-        <article className="case-card reveal">
-          <div className="case-visual" aria-hidden="true">
-            <div className="case-blueprint">
-              <span className="blueprint-label">PROJECT / AS-001</span>
-              <div className="blueprint-building"><i /><i /><i /><i /></div>
-              <div className="blueprint-axis blueprint-axis--x" /><div className="blueprint-axis blueprint-axis--y" />
-              <span className="blueprint-scale">SCALE 1:100</span>
-            </div>
-          </div>
-          <div className="case-content">
-            <p className="case-type">{t.caseStudy.type}</p>
-            <div className="case-block"><span>{t.caseStudy.taskLabel}</span><p>{t.caseStudy.task}</p></div>
-            <div className="case-block"><span>{t.caseStudy.doneLabel}</span><ul>{t.caseStudy.done.map((item) => <li key={item}>{item}</li>)}</ul></div>
-            <p className="case-note">{t.caseStudy.note}</p>
-            <a className="text-link" href={siteConfig.portfolio.andrewStone.url} target="_blank" rel="noreferrer">{t.caseStudy.link}<ArrowIcon /></a>
-          </div>
-        </article>
+        <header className="case-heading reveal">
+          <div><p className="eyebrow eyebrow--light"><span aria-hidden="true" />{t.caseStudy.eyebrow}</p><h2>{t.caseStudy.title}</h2><p>{t.caseStudy.type}</p></div>
+          <a className="button button--light" href={siteConfig.portfolio.andrewStone.url} target="_blank" rel="noreferrer">{t.caseStudy.link}<ArrowIcon /></a>
+        </header>
+        <div className="portfolio-visual reveal">
+          <img className="portfolio-desktop" src={desktopHome} alt={t.caseStudy.imageAlt} width="1440" height="900" loading="lazy" />
+          <img className="portfolio-gallery" src={desktopGallery} alt="" width="1200" height="1200" loading="lazy" aria-hidden="true" />
+          <img className="portfolio-mobile" src={mobileHome} alt="" width="390" height="844" loading="lazy" aria-hidden="true" />
+        </div>
+        <div className="case-facts reveal">
+          <div><span>{t.caseStudy.taskLabel}</span><p>{t.caseStudy.task}</p></div>
+          <div><span>{t.caseStudy.doneLabel}</span><ul className="check-list">{t.caseStudy.done.map((item) => <li key={item}>{item}</li>)}</ul></div>
+        </div>
       </div>
     </section>
   )

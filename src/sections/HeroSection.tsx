@@ -1,39 +1,29 @@
-import type { Translation } from '../i18n/translations'
-import type { Locale } from '../config/pricing'
-import { getPrice } from '../config/pricing'
 import { ArrowIcon } from '../components/ArrowIcon'
-import { Logo } from '../components/Logo'
+import { getPrice, type Locale, type PricingKey } from '../config/pricing'
+import type { Translation } from '../i18n/translations'
+
+const heroPrices: PricingKey[] = ['landingPage', 'telegramBasic', 'metaSetup']
 
 export function HeroSection({ locale, t }: { locale: Locale; t: Translation }) {
-  const stats = [[t.hero.statA, t.hero.statAText], [getPrice('landingPage', locale), t.hero.statBText], [t.hero.statC, t.hero.statCText]]
   return (
     <section className="hero" id="top">
-      <div className="hero-grid" aria-hidden="true" />
-      <div className="hero-pulse hero-pulse--one" aria-hidden="true" />
-      <div className="hero-pulse hero-pulse--two" aria-hidden="true" />
-      <div className="container hero-inner">
+      <div className="container hero-layout">
         <div className="hero-copy reveal">
-          <p className="hero-code">BV / 001</p>
           <p className="eyebrow eyebrow--light"><span aria-hidden="true" />{t.hero.eyebrow}</p>
-          <h1>{t.hero.titleA}<br /><span>{t.hero.titleB}</span></h1>
+          <h1>{t.hero.title}</h1>
           <p className="hero-text">{t.hero.text}</p>
           <div className="hero-actions">
             <a className="button button--primary" href="#contact">{t.hero.primary}<ArrowIcon /></a>
-            <a className="button button--ghost" href="#services">{t.hero.secondary}<ArrowIcon direction="down" /></a>
+            <a className="button button--ghost" href="#packages">{t.hero.secondary}<ArrowIcon /></a>
           </div>
-          <p className="hero-note"><span aria-hidden="true" />{t.hero.note}</p>
+          <p className="hero-note">{t.hero.note.map((label, index) => `${label} ${getPrice(heroPrices[index], locale)}`).join(' • ')}</p>
         </div>
-        <div className="hero-visual reveal reveal--delay">
-          <div className="hero-logo-panel">
-            <span className="panel-index">BLACKVOLT / DIGITAL SYSTEMS</span>
-            <Logo />
-            <div className="panel-meta"><span>BUILD.</span><span>AUTOMATE.</span><span>GROW.</span></div>
-          </div>
-          <div className="signal-line" aria-hidden="true"><span /></div>
+        <div className="hero-flow-panel reveal reveal--delay" aria-label={t.hero.flowLabel}>
+          <div className="hero-flow-head"><span>01</span><strong>{t.hero.flowLabel}</strong></div>
+          <ol className="hero-flow">
+            {t.hero.flow.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong></li>)}
+          </ol>
         </div>
-      </div>
-      <div className="container hero-stats reveal">
-        {stats.map(([value, label]) => <div className="hero-stat" key={value}><strong>{value}</strong><span>{label}</span></div>)}
       </div>
     </section>
   )

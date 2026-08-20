@@ -1,18 +1,12 @@
-import { SectionHeading } from '../components/SectionHeading'
 import type { Translation } from '../i18n/translations'
 
 export function ProcessSection({ t }: { t: Translation }) {
   return (
-    <section className="section section--graphite process-section" id="process">
+    <section className="section process-section" id="process">
       <div className="container">
-        <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} text={t.process.text} inverse />
-        <ol className="process-grid">
-          {t.process.steps.map(([title, text], index) => (
-            <li className="process-step reveal" key={title}>
-              <span>{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p>
-            </li>
-          ))}
-        </ol>
+        <header className="section-head section-head--compact reveal"><p className="eyebrow eyebrow--light"><span aria-hidden="true" />{t.process.eyebrow}</p><div><h2>{t.process.title}</h2></div></header>
+        <ol className="process-grid reveal">{t.process.steps.map((step, index) => <li key={step}><span>0{index + 1}</span><strong>{step}</strong></li>)}</ol>
+        <div className="process-start reveal"><strong>{t.process.start}</strong><ul className="check-list">{t.process.startPoints.map((point) => <li key={point}>{point}</li>)}</ul></div>
       </div>
     </section>
   )

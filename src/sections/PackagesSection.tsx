@@ -1,27 +1,44 @@
-import type { Locale } from '../config/pricing'
-import { getPrice } from '../config/pricing'
-import { packages } from '../config/services'
-import type { Translation } from '../i18n/translations'
+import { useEffect, useState } from 'react'
 import { ArrowIcon } from '../components/ArrowIcon'
-import { SectionHeading } from '../components/SectionHeading'
+import { getPrice, type Locale, type PricingKey } from '../config/pricing'
+import type { Translation } from '../i18n/translations'
+
+const prices: PricingKey[] = ['packageStart', 'packageBusiness', 'packageLead', 'packageAutomation', 'packageFull']
 
 export function PackagesSection({ locale, t }: { locale: Locale; t: Translation }) {
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 801px)').matches)
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 801px)')
+    const updateLayout = () => setIsDesktop(media.matches)
+
+    media.addEventListener('change', updateLayout)
+    return () => media.removeEventListener('change', updateLayout)
+  }, [])
+
   return (
     <section className="section packages-section" id="packages">
       <div className="container">
-        <SectionHeading eyebrow={t.packages.eyebrow} title={t.packages.title} text={t.packages.text} />
+        <header className="section-head reveal">
+          <p className="eyebrow"><span aria-hidden="true" />{t.packages.eyebrow}</p>
+          <div><h2>{t.packages.title}</h2><p>{t.packages.text}</p></div>
+        </header>
         <div className="packages-grid">
-          {packages.map((item, index) => (
-            <article className={`package-card reveal${item.featured ? ' package-card--featured' : ''}`} key={item.id}>
-              <div className="package-topline"><span>{String(index + 1).padStart(2, '0')} / 05</span>{item.featured && <strong>{t.packages.popular}</strong>}</div>
-              <h3>{item.name}</h3>
-              <p className="package-description">{item.description[locale]}</p>
-              <p className="package-price">{getPrice(item.price, locale)}</p>
-              <span className="package-included">{t.packages.included}</span>
-              <ul>{item.features.map((feature) => <li key={feature[locale]}>{feature[locale]}</li>)}</ul>
-              {item.note && <p className="package-note">{item.note[locale]}</p>}
-              <a href="#contact">{t.packages.discuss}<ArrowIcon /></a>
-            </article>
+          {t.packages.cards.map((card, index) => (
+            <details className={`package-card reveal${index === 1 || index === 4 ? ' package-card--featured' : ''}`} key={card.name} open={isDesktop}>
+              <summary>
+                <span className="card-index">0{index + 1}</span>
+                <h3>{card.name}</h3><strong className="display-price">{getPrice(prices[index], locale)}</strong>
+                <p><b>{t.packages.forLabel}:</b> {card.forText}</p><i aria-hidden="true">+</i>
+              </summary>
+              <div className="package-body">
+                <span className="mini-label">{t.packages.receive}</span>
+                <ul className="check-list">{card.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                <div className="outcome-box"><span>{t.packages.after}</span><p>{card.afterText}</p></div>
+                {'timelineText' in card && card.timelineText && <p className="package-timeline"><b>{t.packages.timeline}:</b> {card.timelineText}</p>}
+                <a className="card-link" href="#contact">{t.packages.discuss}<ArrowIcon /></a>
+              </div>
+            </details>
           ))}
         </div>
       </div>

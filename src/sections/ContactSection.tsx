@@ -1,8 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowIcon } from '../components/ArrowIcon'
-import { serviceCategories } from '../config/services'
-import type { Locale } from '../config/pricing'
-import { budgetRanges } from '../config/pricing'
+import { budgetRanges, type Locale } from '../config/pricing'
 import { siteConfig } from '../config/site'
 import type { Translation } from '../i18n/translations'
 
@@ -15,14 +13,12 @@ export function ContactSection({ locale, t }: { locale: Locale; t: Translation }
     if (!form.reportValidity()) { setError(t.contact.validation); return }
     const data = new FormData(form)
     const lines = [
-      t.contact.messageTitle,
-      '',
+      t.contact.messageTitle, '',
       `${t.contact.fields.name}: ${data.get('name')}`,
-      `${t.contact.fields.company}: ${data.get('company') || '—'}`,
-      `${t.contact.fields.service}: ${data.get('service')}`,
+      `${t.contact.fields.business}: ${data.get('business')}`,
+      `${t.contact.fields.need}: ${data.get('need')}`,
       `${t.contact.fields.budget}: ${data.get('budget')}`,
-      `${t.contact.fields.description}: ${data.get('description')}`,
-      `${t.contact.fields.contact}: ${data.get('contact')}`,
+      `${t.contact.fields.comment}: ${data.get('comment')}`,
     ]
     setError('')
     window.open(`${siteConfig.contacts.whatsapp.url}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer')
@@ -34,6 +30,7 @@ export function ContactSection({ locale, t }: { locale: Locale; t: Translation }
         <div className="contact-copy reveal">
           <p className="eyebrow eyebrow--light"><span aria-hidden="true" />{t.contact.eyebrow}</p>
           <h2>{t.contact.title}</h2><p>{t.contact.text}</p>
+          <a className="button button--primary contact-primary" href={siteConfig.contacts.whatsapp.url} target="_blank" rel="noreferrer">{t.contact.submit}<ArrowIcon /></a>
           <div className="direct-contacts">
             <span>{t.contact.direct}</span>
             <a href={siteConfig.contacts.whatsapp.url} target="_blank" rel="noreferrer"><small>WhatsApp</small>{siteConfig.contacts.whatsapp.display}<ArrowIcon /></a>
@@ -45,11 +42,10 @@ export function ContactSection({ locale, t }: { locale: Locale; t: Translation }
           <div className="form-head"><span>FORM / 001</span><h3>{t.contact.formTitle}</h3></div>
           <div className="form-grid">
             <label><span>{t.contact.fields.name} *</span><input name="name" type="text" autoComplete="name" placeholder={t.contact.placeholders.name} required /></label>
-            <label><span>{t.contact.fields.company}</span><input name="company" type="text" autoComplete="organization" placeholder={t.contact.placeholders.company} /></label>
-            <label><span>{t.contact.fields.service} *</span><select name="service" defaultValue="" required><option value="" disabled>{t.contact.select}</option>{serviceCategories.map((category) => <option value={category.title[locale]} key={category.id}>{category.title[locale]}</option>)}</select></label>
+            <label><span>{t.contact.fields.business} *</span><input name="business" type="text" autoComplete="organization" placeholder={t.contact.placeholders.business} required /></label>
+            <label><span>{t.contact.fields.need} *</span><select name="need" defaultValue="" required><option value="" disabled>{t.contact.select}</option>{t.contact.needs.map((option) => <option value={option} key={option}>{option}</option>)}</select></label>
             <label><span>{t.contact.fields.budget} *</span><select name="budget" defaultValue="" required><option value="" disabled>{t.contact.fields.budget}</option>{budgetRanges[locale].map((option) => <option value={option} key={option}>{option}</option>)}</select></label>
-            <label className="field-full"><span>{t.contact.fields.description} *</span><textarea name="description" rows={4} placeholder={t.contact.placeholders.description} required /></label>
-            <label className="field-full"><span>{t.contact.fields.contact} *</span><input name="contact" type="text" placeholder={t.contact.placeholders.contact} required /></label>
+            <label className="field-full"><span>{t.contact.fields.comment} *</span><textarea name="comment" rows={4} placeholder={t.contact.placeholders.comment} required /></label>
           </div>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button button--primary form-submit" type="submit">{t.contact.submit}<ArrowIcon /></button>

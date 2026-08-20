@@ -21,11 +21,11 @@ export function Header({ locale, onLocaleChange, t }: HeaderProps) {
   }, [])
 
   const items = [
-    ['system', t.nav.system],
-    ['services', t.nav.services],
+    ['needs', t.nav.services],
     ['packages', t.nav.packages],
-    ['work', t.nav.work],
+    ['portfolio', t.nav.portfolio],
     ['process', t.nav.process],
+    ['contact', t.nav.contact],
   ]
 
   return (
@@ -34,7 +34,7 @@ export function Header({ locale, onLocaleChange, t }: HeaderProps) {
         <a className="brand" href="#top" aria-label="BlackVolt — home" onClick={() => setOpen(false)}>
           <Logo compact />
         </a>
-        <button type="button" className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen((current) => !current)}>
+        <button type="button" className="menu-toggle" aria-label={open ? t.nav.close : t.nav.open} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen((current) => !current)}>
           <span /><span />
         </button>
         <nav id="main-navigation" className={`main-navigation${open ? ' is-open' : ''}`} aria-label="Main navigation">
@@ -43,7 +43,7 @@ export function Header({ locale, onLocaleChange, t }: HeaderProps) {
           </div>
           <div className="nav-actions">
             <LanguageSwitcher locale={locale} onChange={onLocaleChange} />
-            <a className="button button--small" href="#contact" onClick={() => setOpen(false)}>{t.nav.contact}<ArrowIcon /></a>
+            <a className="button button--small" href="#contact" onClick={() => setOpen(false)}>{t.nav.cta}<ArrowIcon /></a>
           </div>
         </nav>
       </div>

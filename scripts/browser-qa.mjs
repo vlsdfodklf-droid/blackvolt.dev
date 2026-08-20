@@ -9,7 +9,7 @@ const browser = await chromium.launch({
 const failures = []
 const results = []
 
-async function inspect(name, viewport, screenshot) {
+async function inspect(name, viewport, screenshot, fullChecks = false) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1 })
   const page = await context.newPage()
   const errors = []
@@ -18,45 +18,62 @@ async function inspect(name, viewport, screenshot) {
   page.on('requestfailed', (request) => errors.push(`Request failed: ${request.url()}`))
   const response = await page.goto(baseUrl, { waitUntil: 'networkidle' })
   await page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 700) {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 650) {
       window.scrollTo(0, y)
-      await new Promise((resolve) => setTimeout(resolve, 24))
+      await new Promise((resolve) => setTimeout(resolve, 22))
     }
     window.scrollTo(0, 0)
   })
-  await page.waitForTimeout(900)
-  await page.locator('.package-card').first().scrollIntoViewIfNeeded()
-  await page.waitForTimeout(800)
-  const revealOpacity = await page.locator('.package-card').first().evaluate((element) => getComputedStyle(element).opacity)
-  if (revealOpacity !== '1') failures.push(`${name}: reveal animation did not complete after scrolling`)
+  const portfolioImages = page.locator('.portfolio-visual img')
+  await portfolioImages.first().scrollIntoViewIfNeeded()
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('.portfolio-visual img')).every((image) => image.complete && image.naturalWidth > 0))
+  await page.waitForTimeout(500)
   await page.locator('.reveal').evaluateAll((elements) => elements.forEach((element) => element.classList.add('is-visible')))
-  await page.evaluate(() => window.scrollTo(0, 0))
-  await page.screenshot({ path: screenshot, fullPage: true })
-  const dimensions = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth }))
-  const heading = await page.locator('h1').first().textContent()
-  const services = await page.locator('.service-item').count()
-  const links = await page.locator('a[href]').count()
-  const logoLoaded = await page.locator('.hero-logo-panel img').evaluate((image) => image.complete && image.naturalWidth > 0)
+  await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled' })
+
+  const dimensions = await page.evaluate(() => ({
+    width: document.documentElement.scrollWidth,
+    viewport: document.documentElement.clientWidth,
+    height: document.documentElement.scrollHeight,
+  }))
   if (!response?.ok()) failures.push(`${name}: HTTP ${response?.status()}`)
   if (dimensions.width > dimensions.viewport + 1) failures.push(`${name}: horizontal overflow ${dimensions.width}px > ${dimensions.viewport}px`)
   if (errors.length) failures.push(`${name}: browser errors: ${errors.join(' | ')}`)
-  if (!logoLoaded) failures.push(`${name}: hero logo did not load`)
-  if (services < 25) failures.push(`${name}: expected full service catalogue, found ${services}`)
-  await page.locator('.service-item').first().locator('summary').click()
-  if (!(await page.locator('.service-detail').first().isVisible())) failures.push(`${name}: service details did not open`)
-  if ((await page.locator('.contact-form [required]').count()) < 5) failures.push(`${name}: required form fields missing`)
-  results.push({ name, heading, services, links, width: dimensions.width, viewport: dimensions.viewport, screenshot })
+  if ((await page.locator('.need-card').count()) !== 4) failures.push(`${name}: expected 4 need cards`)
+  if ((await page.locator('.website-card').count()) !== 3) failures.push(`${name}: expected 3 website options`)
+  if ((await page.locator('.package-card').count()) !== 5) failures.push(`${name}: expected 5 packages`)
+  if ((await page.locator('.contact-form [required]').count()) !== 5) failures.push(`${name}: expected 5 simple required fields`)
+  if (viewport.width <= 800 && !(await page.locator('.mobile-sticky-cta').isVisible())) failures.push(`${name}: mobile sticky CTA missing`)
 
-  if (viewport.width <= 800) await page.getByRole('button', { name: 'Open menu', exact: true }).click()
+  if ((await portfolioImages.count()) !== 3) failures.push(`${name}: portfolio image set incomplete`)
+  for (let index = 0; index < await portfolioImages.count(); index += 1) {
+    if (!(await portfolioImages.nth(index).evaluate((image) => image.complete && image.naturalWidth > 0))) failures.push(`${name}: portfolio image ${index + 1} did not load`)
+  }
+
+  if (fullChecks) {
+    const expectedOrder = ['top', 'needs', 'journey', 'websites', 'automation', 'ads', 'portfolio', 'packages', 'extras', 'process', 'contact']
+    const positions = await page.evaluate((ids) => ids.map((id) => document.getElementById(id)?.offsetTop ?? -1), expectedOrder)
+    if (positions.some((position, index) => position < 0 || (index > 0 && position <= positions[index - 1]))) failures.push(`${name}: section order is incorrect`)
+    await page.locator('.automation-option').first().locator('summary').click()
+    if (!(await page.locator('.automation-option').first().locator('p').isVisible())) failures.push(`${name}: automation details did not open`)
+    for (const selector of ['a[href^="https://wa.me/"]', 'a[href^="https://t.me/"]', 'a[href="https://andrystone.com"]']) {
+      if (!(await page.locator(selector).count())) failures.push(`${name}: missing external link ${selector}`)
+    }
+  }
+
+  results.push({ name, viewport, pageHeight: dimensions.height, screenshot })
+  if (viewport.width <= 800) await page.locator('.menu-toggle').click()
   await page.getByRole('button', { name: 'EN', exact: true }).click()
   await page.reload({ waitUntil: 'networkidle' })
   if ((await page.locator('html').getAttribute('lang')) !== 'en') failures.push(`${name}: language selection did not persist`)
-  if (!(await page.locator('h1').first().textContent())?.includes('digital')) failures.push(`${name}: English hero content missing`)
+  if (!(await page.locator('h1').first().textContent())?.includes('digital systems')) failures.push(`${name}: English hero content missing`)
   await context.close()
 }
 
-await inspect('desktop', { width: 1440, height: 1000 }, '/tmp/blackvolt-desktop.png')
-await inspect('mobile', { width: 390, height: 844 }, '/tmp/blackvolt-mobile.png')
+await inspect('desktop-1440x900', { width: 1440, height: 900 }, '/tmp/blackvolt-v3-desktop.png', true)
+await inspect('mobile-375x812', { width: 375, height: 812 }, '/tmp/blackvolt-v3-mobile-375.png')
+await inspect('mobile-390x844', { width: 390, height: 844 }, '/tmp/blackvolt-v3-mobile-390.png', true)
+await inspect('mobile-430x932', { width: 430, height: 932 }, '/tmp/blackvolt-v3-mobile-430.png')
 
 const context404 = await browser.newContext({ viewport: { width: 1024, height: 768 } })
 const page404 = await context404.newPage()
