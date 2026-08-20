@@ -1,7 +1,11 @@
 import { chromium } from 'playwright'
 
 const baseUrl = process.env.BLACKVOLT_PREVIEW_URL || 'http://127.0.0.1:4173'
-const browser = await chromium.launch({ headless: true })
+const hostIp = process.env.BLACKVOLT_HOST_IP
+const browser = await chromium.launch({
+  headless: true,
+  args: hostIp ? [`--host-resolver-rules=MAP blackvolt.dev ${hostIp}`] : [],
+})
 const failures = []
 const results = []
 
