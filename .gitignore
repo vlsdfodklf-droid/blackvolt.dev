@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.local
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea/
+.vscode/
+wrangler.toml
+.wrangler/
+
+# Original user drop-in; canonical copies live in assets/logo and public/assets/logo.
+/Вставленное изображение.png

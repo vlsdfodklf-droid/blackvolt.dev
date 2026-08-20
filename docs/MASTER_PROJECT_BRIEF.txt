@@ -1,0 +1,1284 @@
+BLACKVOLT.DEV — MASTER PROJECT BRIEF
+
+Ты работаешь над НОВЫМ коммерческим проектом технологического агентства BlackVolt.
+
+0. ГЛАВНОЕ ПРАВИЛО
+
+На этом компьютере уже существует рабочий проект:
+
+Andrew Stone / andrystone.com
+
+ЕГО НЕЛЬЗЯ ЛОМАТЬ.
+
+Запрещено без прямого отдельного указания пользователя:
+- изменять файлы Andrew Stone;
+- удалять файлы Andrew Stone;
+- менять его .env;
+- менять его Git repository;
+- делать commit/push в его repository;
+- менять DNS andrystone.com;
+- менять Cloudflare Workers / Pages / Tunnels Andrew Stone;
+- отключать текущий способ публикации Andrew Stone;
+- использовать Andrew Stone как основу нового проекта;
+- копировать его исходный код в BlackVolt.
+
+Andrew Stone разрешено использовать только как:
+- reference;
+- реальный кейс;
+- источник скриншотов;
+- пример существующей инфраструктуры.
+
+Новый BlackVolt должен быть полностью отдельным проектом.
+
+1. PROJECT DIRECTORY
+
+Рабочая папка:
+
+blackvolt.dev
+
+Если папка ещё не создана — создай её.
+
+Все файлы BlackVolt должны находиться внутри неё.
+
+Также пользователь положит утверждённый логотип в:
+
+assets/logo/BlackVolt_Logo_Official.png
+
+Если файл находится в другом близком расположении внутри проекта — найди его.
+
+Это утверждённый логотип.
+
+НЕЛЬЗЯ:
+- перерисовывать логотип;
+- генерировать новый логотип;
+- менять написание BlackVolt;
+- заменять его случайной молнией;
+- создавать альтернативную айдентику без разрешения.
+
+Можно подготовить оптимизированную копию WebP/SVG только если оригинальный визуальный вид остаётся полностью неизменным.
+
+2. СОЗДАЙ AGENTS.MD
+
+В корне проекта создай:
+
+AGENTS.md
+
+Запиши туда основные постоянные правила проекта:
+- BlackVolt — отдельный проект;
+- Andrew Stone запрещено изменять;
+- утверждённый логотип нельзя менять;
+- основной стиль premium / monochrome tech;
+- все цены брать только из единой конфигурации;
+- никаких выдуманных кейсов, отзывов и результатов;
+- production должен работать без включённого ноутбука;
+- секреты никогда не коммитить в Git;
+- перед завершением всегда запускать lint/typecheck/build;
+- основной домен blackvolt.dev;
+- контакты брать из единой конфигурации.
+
+3. BRAND
+
+Название:
+
+BlackVolt
+
+Descriptor:
+
+Digital Systems & Automation
+
+Founder:
+
+Vladislav “Tesla”
+
+Основная идея:
+
+Мы не просто создаём сайты.
+Мы строим цифровые системы для бизнеса.
+
+Английская версия:
+
+We don't just build websites.
+We build digital systems for business.
+
+Дополнительная идея бренда:
+
+Build. Automate. Grow.
+
+4. CONTACTS
+
+Все контакты хранить централизованно в config.
+
+WhatsApp:
++380933214133
+
+Direct link:
+https://wa.me/380933214133
+
+Имя:
+Vladislav
+
+Telegram:
+@GrafitTesla
+
+Direct link:
+https://t.me/GrafitTesla
+
+Website:
+https://blackvolt.dev
+
+Email:
+EMAIL ПОКА НЕТ.
+
+Не придумывать:
+- Gmail;
+- Proton;
+- hello@;
+- support@;
+- fake email.
+
+Архитектуру предусмотреть так, чтобы позднее email добавлялся одной строкой в config.
+
+5. ЦЕЛЬ САЙТА
+
+Это не учебный проект и не шаблонная визитка.
+
+Нужно создать коммерческий premium-сайт технологического агентства, который можно показывать потенциальным клиентам из:
+- Украины;
+- Албании;
+- Молдовы;
+- стран ЕС;
+- международного рынка.
+
+Цель сайта:
+1. объяснить услуги человеку без IT-знаний;
+2. сформировать доверие;
+3. показать реальные цены;
+4. показать первый реальный кейс;
+5. привести человека к WhatsApp / Telegram;
+6. объяснить преимущества автоматизации;
+7. продавать решения стоимостью приблизительно €300–€2,000+.
+
+6. DESIGN DIRECTION
+
+Дизайн должен быть:
+- строгим;
+- дорогим;
+- профессиональным;
+- технологичным;
+- монотонным;
+- легко читаемым;
+- насыщенным полезной информацией.
+
+Palette:
+- почти чёрный;
+- graphite;
+- dark gray;
+- medium gray;
+- off-white;
+- white.
+
+Electric blue использовать ТОЛЬКО как accent.
+
+Не делать весь сайт синим.
+
+Blue разрешён для:
+- активного элемента;
+- небольших линий;
+- цифр;
+- hover;
+- маленьких деталей;
+- CTA accent;
+- subtle electrical effect.
+
+7. ЧЕГО ИЗБЕГАТЬ
+
+НЕ использовать:
+- cartoon style;
+- мультяшные картинки;
+- дешёвые AI illustrations;
+- огромные молнии;
+- crypto aesthetic;
+- casino aesthetic;
+- gaming aesthetic;
+- RGB;
+- кислотные цвета;
+- rainbow gradient;
+- чрезмерный neon;
+- десятки glowing cards;
+- случайные 3D objects;
+- emoji как UI icons;
+- шаблонный SaaS layout;
+- слишком округлые «детские» карточки;
+- fake dashboards;
+- stock photos людей в офисе без необходимости.
+
+Сайт должен ощущаться как:
+
+premium engineering / digital systems company
+
+а не:
+
+AI startup template generated in 10 minutes.
+
+8. TYPOGRAPHY
+
+Типографика критически важна.
+
+Большие ясные заголовки.
+Нормальный body text.
+Высокий contrast.
+Достаточные line-height и spacing.
+Пользователь должен спокойно читать сайт с iPhone.
+Не использовать слишком мелкий текст ради красоты.
+
+9. VISUAL DETAILS
+
+Можно использовать очень аккуратно:
+- grid;
+- engineering lines;
+- circuit traces;
+- thin borders;
+- subtle noise texture;
+- blueprint geometry;
+- minimal electrical pulse;
+- tiny blue nodes;
+- data-flow animation.
+
+Все эффекты должны быть очень сдержанными.
+Анимация должна подчёркивать технологичность, а не отвлекать.
+
+10. LANGUAGE
+
+Сайт:
+RU / EN
+
+Русский язык основной.
+
+Создать настоящий language switcher.
+Все основные тексты должны иметь ручной перевод.
+Не использовать Google Translate widget.
+Выбранный язык сохранять локально.
+
+11. HERO
+
+Использовать утверждённый логотип BlackVolt.
+
+Основной текст:
+
+Создаём цифровые системы для бизнеса.
+
+Подзаголовок:
+
+Сайты, AI, автоматизация, Telegram и WhatsApp, реклама и аналитика — от первого контакта клиента до заявки и продажи.
+
+CTA 1:
+Обсудить проект
+
+CTA 2:
+Услуги и цены
+
+Маленькая навигационная подпись:
+WEB • AUTOMATION • AI • GROWTH
+
+Можно добавить очень сдержанный data-flow / electric animation.
+
+12. WHAT BLACKVOLT DOES
+
+Очень простым языком объяснить:
+
+BlackVolt объединяет разные digital-инструменты в одну систему.
+
+Пример:
+
+Реклама
+↓
+Сайт
+↓
+Telegram / WhatsApp
+↓
+Заявка
+↓
+Автоматизация
+↓
+Менеджер
+↓
+Продажа
+↓
+Аналитика
+
+Объяснить:
+
+смысл не в том, чтобы просто «сделать сайт».
+Смысл — сделать путь клиента понятным и измеряемым.
+
+13. SERVICES
+
+Создать полноценный каталог услуг.
+
+Информации должно быть достаточно.
+
+Каждая услуга должна отвечать на вопросы:
+1. Что это?
+2. Как работает?
+3. Что получает бизнес?
+4. Кому это подходит?
+5. Сколько стоит?
+
+14. WEBSITES
+
+Landing Page — от €300
+
+Одностраничный сайт для одной услуги, продукта или рекламной кампании.
+
+Может содержать:
+- hero;
+- offer;
+- benefits;
+- services;
+- portfolio;
+- testimonials, если реальные;
+- FAQ;
+- lead form;
+- WhatsApp;
+- Telegram;
+- analytics;
+- basic SEO.
+
+Business Website — от €550
+
+Полноценный сайт компании.
+
+Пример:
+- Home;
+- About;
+- Services;
+- Portfolio;
+- Contact.
+
+Premium Website — от €850
+
+Для проектов, где необходимы:
+- индивидуальный UX/UI;
+- сложная структура;
+- premium animations;
+- несколько языков;
+- integrations;
+- custom components.
+
+E-commerce — от €1,200
+
+Стоимость зависит от:
+- количества товаров;
+- платежей;
+- доставки;
+- кабинетов;
+- API;
+- integrations.
+
+15. TELEGRAM BOTS
+
+Basic Telegram Bot — от €200
+
+Функции:
+- меню;
+- FAQ;
+- услуги;
+- контакты;
+- простая заявка;
+- уведомление владельцу.
+
+Business Telegram Bot — от €350
+
+Дополнительно:
+- формы;
+- запись;
+- сложные сценарии;
+- database;
+- website integration;
+- notifications;
+- admin functions.
+
+Advanced Telegram Bot — от €600
+
+Возможны:
+- CRM;
+- API;
+- payments;
+- AI;
+- user profiles;
+- complex business logic.
+
+16. WHATSAPP
+
+WhatsApp Business Setup — от €100
+
+Может включать:
+- business profile;
+- description;
+- catalog;
+- quick replies;
+- greetings;
+- contact structure.
+
+WhatsApp Bot / Automation — от €300
+
+Может:
+- отвечать;
+- показывать услуги;
+- собирать заявки;
+- задавать вопросы;
+- передавать клиента менеджеру.
+
+Сложные решения с:
+- AI;
+- CRM;
+- API;
+- нестандартной логикой
+
+рассчитываются индивидуально.
+
+НЕ публиковать фиксированную цену €600 для Advanced WhatsApp.
+
+Сторонние официальные сервисы/API оплачиваются клиентом отдельно.
+
+17. AI & AUTOMATION
+
+AI FAQ Assistant — от €350
+
+AI отвечает на вопросы по информации компании.
+
+AI Business Assistant — от €600
+
+Может:
+- консультировать;
+- собирать данные;
+- квалифицировать лид;
+- рекомендовать услугу;
+- передавать менеджеру.
+
+Custom Business Automation — от €500
+
+Индивидуальные процессы:
+- передача данных;
+- уведомления;
+- автоматизация повторяющихся действий;
+- связка различных сервисов.
+
+18. API
+
+Простая API-интеграция — от €100
+
+Объяснить простым языком:
+
+API — это способ, благодаря которому разные программы могут автоматически передавать информацию друг другу.
+
+Пример:
+
+Клиент оставил заявку на сайте
+↓
+API
+↓
+Заявка появилась в Telegram / CRM.
+
+Не перегружать терминологией.
+
+19. CRM
+
+CRM Integration — от €200
+
+Объяснить:
+
+CRM — это система, где бизнес хранит заявки, клиентов, статусы сделок и историю работы с ними.
+
+Пример:
+
+Website
+↓
+Lead
+↓
+CRM
+↓
+Manager
+↓
+Sale
+
+20. GOOGLE BUSINESS
+
+Google Business Profile — от €100
+
+Полная оптимизация Google Business — от €150
+
+Объяснить пользу для локального бизнеса:
+- Google Search;
+- Google Maps;
+- контакты;
+- отзывы;
+- услуги;
+- фотографии.
+
+21. SEO
+
+Basic SEO — от €120
+
+Возможные работы:
+- title;
+- description;
+- headings;
+- sitemap;
+- robots;
+- indexing;
+- structured metadata;
+- basic keyword structure.
+
+Local SEO — от €200 / месяц
+
+Для бизнеса, который хочет получать клиентов из своего города/региона.
+
+22. META ADS
+
+Facebook + Instagram.
+
+Setup — от €150
+
+Campaign Launch — от €200
+
+Monthly Management — от €250 / месяц
+
+или:
+15% рекламного бюджета
+
+но минимум:
+€250 / месяц
+
+Рекламный бюджет клиент оплачивает отдельно.
+
+Обязательно объяснить:
+
+BlackVolt не продаёт лайки.
+
+Цель:
+реклама → заявка → клиент
+
+23. GOOGLE ADS
+
+Setup / Launch — от €200
+
+Monthly Management — от €250 / месяц
+
+или:
+15% рекламного бюджета
+
+минимум:
+€250 / месяц
+
+Advertising budget оплачивается отдельно.
+
+24. ADVERTISING DISCLAIMER
+
+Никогда не обещать:
+- гарантированное количество клиентов;
+- гарантированный ROAS;
+- гарантированный доход;
+- фиксированный CPL;
+- гарантированные продажи.
+
+Можно обещать:
+- правильную настройку;
+- tracking;
+- testing;
+- analysis;
+- optimisation;
+- прозрачные метрики.
+
+25. AD CREATIVES
+
+1 creative — от €30
+5 creatives — €100
+10 creatives — €180
+
+26. ANALYTICS
+
+Analytics Setup — от €100
+
+Marketing Dashboard:
+- настройка от €100
+- сопровождение от €50 / месяц
+
+Advertising / Funnel Audit — от €100
+
+Объяснить коротко термины:
+
+Lead — человек, который проявил интерес и оставил контакт.
+
+Conversion — нужное действие пользователя.
+
+CPL — стоимость одной заявки.
+
+CAC — стоимость привлечения одного клиента.
+
+ROAS — отношение дохода от рекламы к рекламным расходам.
+
+ROI — общая окупаемость вложений.
+
+27. SUPPORT
+
+Basic Support — €50 / месяц
+
+Business Support — €100 / месяц
+
+Premium Support — от €150 / месяц
+
+Technical Website Audit — от €100
+
+28. DIGITAL AUDIT
+
+Digital Audit + Strategy — €100–200
+
+Может включать анализ:
+- сайта;
+- соцсетей;
+- Google;
+- рекламы;
+- SEO;
+- competitors;
+- customer journey;
+- automation opportunities.
+
+Если потом клиент заказывает большой проект, возможность зачесть стоимость аудита можно обсуждать индивидуально.
+
+Не обещать автоматически.
+
+29. PACKAGES
+
+Цены хранятся централизованно.
+
+START — от €450
+
+Включает:
+- Landing Page;
+- WhatsApp;
+- lead form;
+- basic SEO;
+- analytics.
+
+BUSINESS — от €750
+
+- Business Website;
+- WhatsApp;
+- Telegram;
+- Google Business;
+- Basic SEO;
+- Analytics.
+
+LEAD GENERATION — от €950 + рекламный бюджет
+
+- Landing;
+- Meta Ads setup;
+- conversion tracking;
+- creatives;
+- WhatsApp;
+- lead system.
+
+BUSINESS AUTOMATION — от €1,300
+
+- website;
+- Telegram или WhatsApp bot;
+- automation;
+- AI functionality;
+- analytics;
+- SEO.
+
+FULL DIGITAL — от €1,800 + рекламный бюджет
+
+Комплексный запуск:
+- Premium Website;
+- automation;
+- Telegram / WhatsApp;
+- AI;
+- Google Business;
+- SEO;
+- Meta Ads;
+- Google Ads;
+- analytics;
+- creatives.
+
+Advertising budget NOT included.
+
+30. ЕДИНЫЙ PRICING CONFIG
+
+КРИТИЧЕСКИ ВАЖНО.
+
+НЕ дублировать цены вручную по десяткам компонентов.
+
+Создай единый pricing config.
+
+Например:
+src/config/pricing.ts
+
+Все страницы и компоненты должны получать цены из него.
+
+Если Landing Page меняется с €300 на €400, пользователь должен поменять цену в ОДНОМ месте.
+
+То же правило:
+- contacts;
+- Telegram;
+- WhatsApp;
+- website;
+- company name.
+
+Создать:
+src/config/site.ts
+
+или аналог.
+
+31. CASE STUDY — ANDREW STONE
+
+Первый реальный кейс:
+
+Andrew Stone
+
+Website:
+https://andrystone.com
+
+Никаких выдуманных цифр.
+
+Никаких:
+- +300% sales;
+- 50 leads;
+- conversion growth;
+
+если таких подтверждённых данных нет.
+
+Показать:
+
+Задача:
+Создать современное digital-представительство строительной компании.
+
+Реализовано:
+- corporate website;
+- service architecture;
+- portfolio;
+- gallery;
+- mobile responsive design;
+- contact paths;
+- social presence work;
+- website integration;
+- digital presence.
+
+Если возможно открыть реальный сайт — сделать качественные screenshots.
+
+НЕ вносить изменения на andrystone.com.
+
+32. HOW WE WORK
+
+01 — Знакомство
+02 — Анализ задачи
+03 — Решение
+04 — Смета
+05 — Разработка
+06 — Тестирование
+07 — Запуск
+08 — Поддержка
+
+33. WHY BLACKVOLT
+
+Не писать:
+- №1;
+- industry leader;
+- 10 years experience;
+- hundreds of customers;
+- international team;
+
+если это нельзя подтвердить.
+
+Можно писать:
+- индивидуальное решение;
+- прозрачная структура;
+- modern technology;
+- automation-first approach;
+- scalable architecture;
+- measurable customer journey;
+- возможность начать с небольшого решения.
+
+34. FOUNDER
+
+Vladislav “Tesla”
+Founder, BlackVolt
+
+Не придумывать университеты, опыт и достижения.
+
+Можно написать:
+
+BlackVolt создан для того, чтобы объединять современные digital-инструменты, AI и автоматизацию в практичные системы для бизнеса.
+
+35. CONTACT CTA
+
+Основной текст:
+
+Есть задача? Давайте обсудим решение.
+
+WhatsApp:
++380933214133
+
+Telegram:
+@GrafitTesla
+
+Website:
+blackvolt.dev
+
+Buttons должны быть настоящими ссылками.
+
+36. LEAD FORM WITHOUT VPS
+
+На первом этапе НЕ создавать отдельный VPS только ради формы.
+
+Поля:
+- Name;
+- Company;
+- Service;
+- Budget;
+- Description;
+- Contact.
+
+После заполнения можно сформировать понятное WhatsApp сообщение и открыть:
+https://wa.me/380933214133
+
+с заполненным текстом заявки.
+
+Архитектуру оставить готовой для будущего подключения:
+- Cloudflare Functions;
+- Worker;
+- CRM;
+- database.
+
+37. TECH STACK
+
+Предпочтительно:
+- React;
+- TypeScript;
+- Vite.
+
+Если существующее окружение или Cloudflare deployment объективно делает другой лёгкий стек лучше — можешь выбрать его, но не переусложняй.
+
+Не использовать тяжёлый framework без необходимости.
+
+38. PROJECT ARCHITECTURE
+
+Организовать аккуратно:
+
+src/components
+src/sections
+src/pages
+src/config
+src/i18n
+src/styles
+src/assets
+docs
+
+39. MOBILE FIRST
+
+Проверить:
+- iPhone;
+- Android;
+- tablet;
+- laptop;
+- desktop;
+- wide screens.
+
+Никакого horizontal scroll.
+
+Buttons минимум нормального touch-size.
+
+Text не должен быть микроскопическим.
+
+40. SEO
+
+Настроить:
+- page title;
+- meta description;
+- canonical;
+- Open Graph;
+- Twitter/X metadata;
+- favicon;
+- robots.txt;
+- sitemap.xml;
+- structured data.
+
+Canonical:
+https://blackvolt.dev
+
+Использовать Schema.org:
+- Organization;
+- ProfessionalService,
+
+где это корректно.
+
+41. PERFORMANCE
+
+Цель Lighthouse около:
+- Performance 90+;
+- Accessibility 90+;
+- SEO 90+;
+- Best Practices 90+.
+
+Не жертвовать usability ради score.
+
+Оптимизировать:
+- images;
+- fonts;
+- CSS;
+- bundle;
+- loading;
+- CLS;
+- animations.
+
+42. ACCESSIBILITY
+
+Использовать:
+- semantic HTML;
+- правильный heading hierarchy;
+- keyboard navigation;
+- visible focus states;
+- sufficient contrast;
+- alt;
+- ARIA только где необходимо.
+
+Respect:
+prefers-reduced-motion.
+
+43. SECURITY
+
+Не хранить secrets в frontend.
+
+Не коммитить:
+- Cloudflare API token;
+- GitHub token;
+- passwords;
+- .env secrets;
+- login sessions.
+
+Создать правильный .gitignore.
+
+44. GIT
+
+Этот проект должен иметь СОБСТВЕННЫЙ repository.
+
+Не использовать Andrew Stone repo.
+
+Название repo:
+blackvolt.dev
+
+или:
+blackvolt-dev
+
+Предпочтительно:
+blackvolt.dev
+
+Проверить:
+git status
+
+Если repository ещё нет:
+- init;
+- branch main;
+- .gitignore;
+- initial commit.
+
+Если gh доступен:
+
+проверить:
+gh auth status
+
+Если GitHub уже авторизован — создать repository и push.
+
+Если требуется browser authorization — попросить пользователя подтвердить только этот шаг.
+
+45. CLOUDFLARE
+
+Домен уже куплен:
+blackvolt.dev
+
+Он зарегистрирован в Cloudflare.
+
+Цель:
+
+сайт работает:
+https://blackvolt.dev
+
+24/7 без включённого ноутбука.
+
+Предпочтительная схема:
+
+GitHub
+↓
+Cloudflare deployment
+↓
+blackvolt.dev
+
+Настроить автоматическое production deployment после push в main, если текущая инфраструктура Cloudflare это позволяет.
+
+КРИТИЧЕСКИ:
+
+Перед любым действием в Cloudflare проверять domain/project name.
+
+Менять можно:
+blackvolt.dev
+
+НЕ ТРОГАТЬ:
+andrystone.com
+
+Если требуется login/browser permission — попросить пользователя подтвердить.
+
+46. НЕ ДЕЛАЙ СЛЕПОЙ DEPLOY
+
+Перед production deployment:
+1. собрать сайт;
+2. проверить его локально;
+3. устранить ошибки;
+4. проверить mobile;
+5. проверить content;
+6. проверить prices;
+7. проверить links;
+8. проверить RU;
+9. проверить EN;
+10. production build.
+
+Только после успешного QA публиковать.
+
+47. QUALITY CONTROL
+
+Обязательно выполнить доступные для проекта проверки:
+- install dependencies;
+- lint;
+- typecheck;
+- production build;
+- broken links;
+- console errors;
+- responsive;
+- forms;
+- WhatsApp;
+- Telegram;
+- RU/EN;
+- SEO metadata;
+- sitemap;
+- robots;
+- 404;
+- favicon;
+- reduced motion.
+
+Исправлять очевидные проблемы самостоятельно.
+
+48. PRICE AUDIT
+
+Перед production deployment отдельно провести поиск по всему repository.
+
+Убедиться, что нигде нет случайных старых цен.
+
+Финальный список:
+
+Landing Page — от €300
+Business Website — от €550
+Premium Website — от €850
+E-commerce — от €1,200
+Basic Telegram Bot — от €200
+Business Telegram Bot — от €350
+Advanced Telegram Bot — от €600
+WhatsApp Business Setup — от €100
+WhatsApp Bot / Automation — от €300
+AI FAQ Assistant — от €350
+AI Business Assistant — от €600
+Custom Automation — от €500
+API — от €100
+CRM — от €200
+Google Business — от €100
+Google Business Full Optimization — от €150
+Basic SEO — от €120
+Local SEO — от €200/month
+Meta Ads Setup — от €150
+Meta Campaign Launch — от €200
+Meta Management — от €250/month или 15%, минимум €250
+Google Ads Setup — от €200
+Google Ads Management — от €250/month или 15%, минимум €250
+1 Creative — от €30
+5 Creatives — €100
+10 Creatives — €180
+Analytics Setup — от €100
+Dashboard — от €100 + от €50/month
+Advertising/Funnel Audit — от €100
+Technical Website Audit — от €100
+Basic Support — €50/month
+Business Support — €100/month
+Premium Support — от €150/month
+Digital Audit + Strategy — €100–200
+START — от €450
+BUSINESS — от €750
+LEAD GENERATION — от €950 + advertising budget
+BUSINESS AUTOMATION — от €1,300
+FULL DIGITAL — от €1,800 + advertising budget
+
+49. DOCUMENTATION
+
+Создать:
+README.md
+
+на русском языке.
+
+Объяснить максимально просто:
+- как запустить сайт;
+- как остановить;
+- как собрать production;
+- как поменять цену;
+- где поменять телефон;
+- где поменять Telegram;
+- как добавить email;
+- как изменить текст;
+- как изменить logo;
+- как добавить новый case;
+- как обновить сайт.
+
+Также:
+docs/DEPLOYMENT.md
+
+описать:
+GitHub → Cloudflare → blackvolt.dev.
+
+Создать:
+docs/BRAND.md
+
+описать:
+- logo;
+- palette;
+- spacing;
+- typography;
+- blue accent rules;
+- визуальные запреты.
+
+50. FINAL REVIEW
+
+Перед завершением проекта самостоятельно проведи полный аудит.
+
+Ищи:
+- визуальные несостыковки;
+- синий текст там, где он выглядит случайно;
+- слишком много blue;
+- мелкий текст;
+- broken typography;
+- inconsistent paddings;
+- inconsistent borders;
+- плохо читаемые sections;
+- русский/английский вперемешку;
+- разные варианты одинаковых терминов;
+- неправильные тире;
+- pricing mismatch;
+- mobile issues.
+
+Исправь их.
+
+51. НЕ ЗАДАВАЙ ЛИШНИХ ВОПРОСОВ
+
+Ты должен самостоятельно принимать разумные технические решения.
+
+Не останавливай работу вопросами типа:
+«Какой padding выбрать?»
+«Какую библиотеку использовать?»
+«Как назвать component?»
+
+Решай самостоятельно.
+
+Пользователю задавать вопрос только когда реально нужно:
+- login;
+- permission;
+- authentication;
+- платёж;
+- выбор, который серьёзно меняет продукт;
+- потенциально destructive action.
+
+52. WORK PLAN
+
+Phase 1 — Проверить окружение.
+Phase 2 — Создать проект.
+Phase 3 — Создать AGENTS.md и config.
+Phase 4 — Собрать design system.
+Phase 5 — Реализовать сайт.
+Phase 6 — RU / EN.
+Phase 7 — Case study.
+Phase 8 — Responsive / accessibility / SEO.
+Phase 9 — QA.
+Phase 10 — Git.
+Phase 11 — GitHub.
+Phase 12 — Cloudflare.
+Phase 13 — blackvolt.dev.
+Phase 14 — Final production QA.
+
+53. FINAL RESULT
+
+В конце пользователь должен получить:
+1. готовый сайт;
+2. отдельную папку проекта;
+3. Git repository;
+4. GitHub repository;
+5. production deployment;
+6. домен blackvolt.dev;
+7. HTTPS;
+8. сайт, который работает без включённого ноутбука;
+9. документацию;
+10. понятный отчёт.
+
+54. FINAL REPORT
+
+После выполнения сообщи:
+
+Project
+- где находится локальная папка.
+
+Stack
+- что использовано.
+
+Git
+- последний commit.
+
+GitHub
+- repo URL.
+
+Cloudflare
+- что создано.
+
+Production
+- точный URL.
+
+Tests
+- что прошло.
+
+Lighthouse
+- результаты, если удалось проверить.
+
+Costs
+- какие внешние платные сервисы реально используются.
+
+Important
+- что требует внимания пользователя.
+
+Future
+- что можно добавить позже:
+  - corporate email;
+  - CRM;
+  - serverless lead capture;
+  - AI assistant;
+  - Telegram bot;
+  - WhatsApp automation;
+  - analytics dashboard.
+
+ГЛАВНЫЙ КРИТЕРИЙ
+
+BlackVolt должен выглядеть как реальная технологическая компания, которой владелец бизнеса готов доверить проект стоимостью €500–€2,000+.
+
+Это должен быть:
+
+строгий, современный, хорошо читаемый, насыщенный информацией premium commercial website.
+
+Не делай визуальный шум.
+Не делай мультяшный дизайн.
+Не делай обычный AI template.
+
+Создай сайт, который будет не стыдно отправить первому реальному клиенту.
+
+Начинай работу.
