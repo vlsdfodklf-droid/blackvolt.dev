@@ -1,12 +1,25 @@
+import { AnimatedBackground } from 'animated-backgrounds'
+import { useReducedMotion } from 'motion/react'
 import { ArrowIcon } from '../components/ArrowIcon'
-import { getPrice, type Locale, type PricingKey } from '../config/pricing'
+import type { Locale } from '../config/pricing'
 import type { Translation } from '../i18n/translations'
 
-const heroPrices: PricingKey[] = ['landingPage', 'telegramBasic', 'metaSetup']
+export function HeroSection({ t }: { locale: Locale; t: Translation }) {
+  const reduceMotion = useReducedMotion()
 
-export function HeroSection({ locale, t }: { locale: Locale; t: Translation }) {
   return (
     <section className="hero" id="top">
+      <div className="hero-storm" aria-hidden="true">
+        {!reduceMotion && (
+          <AnimatedBackground
+            animationName="electricStorm"
+            theme="presentation"
+            fps={10}
+            adaptivePerformance
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 0, opacity: 0.34, pointerEvents: 'none' }}
+          />
+        )}
+      </div>
       <div className="container hero-layout">
         <div className="hero-copy reveal">
           <p className="eyebrow eyebrow--light"><span aria-hidden="true" />{t.hero.eyebrow}</p>
@@ -14,9 +27,9 @@ export function HeroSection({ locale, t }: { locale: Locale; t: Translation }) {
           <p className="hero-text">{t.hero.text}</p>
           <div className="hero-actions">
             <a className="button button--primary" href="#contact">{t.hero.primary}<ArrowIcon /></a>
-            <a className="button button--ghost" href="#packages">{t.hero.secondary}<ArrowIcon /></a>
+            <a className="button button--ghost" href="#portfolio">{t.hero.secondary}<ArrowIcon /></a>
           </div>
-          <p className="hero-note">{t.hero.note.map((label, index) => `${label} ${getPrice(heroPrices[index], locale)}`).join(' • ')}</p>
+          <ul className="hero-note">{t.hero.note.map((label) => <li key={label}>{label}</li>)}</ul>
         </div>
         <div className="hero-flow-panel reveal reveal--delay" aria-label={t.hero.flowLabel}>
           <div className="hero-flow-head"><span>01</span><strong>{t.hero.flowLabel}</strong></div>

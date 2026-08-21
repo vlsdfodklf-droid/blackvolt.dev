@@ -28,7 +28,7 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   await portfolioImages.first().scrollIntoViewIfNeeded()
   await page.waitForFunction(() => Array.from(document.querySelectorAll('.case-media img')).every((image) => image.complete && image.naturalWidth > 0))
   await page.waitForTimeout(500)
-  await page.locator('.reveal').evaluateAll((elements) => elements.forEach((element) => element.classList.add('is-visible')))
+  await page.locator('.reveal').evaluateAll((elements) => elements.forEach((element) => { element.style.opacity = '1'; element.style.transform = 'none' }))
   await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled' })
 
   const dimensions = await page.evaluate(() => ({
@@ -39,9 +39,9 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   if (!response?.ok()) failures.push(`${name}: HTTP ${response?.status()}`)
   if (dimensions.width > dimensions.viewport + 1) failures.push(`${name}: horizontal overflow ${dimensions.width}px > ${dimensions.viewport}px`)
   if (errors.length) failures.push(`${name}: browser errors: ${errors.join(' | ')}`)
-  if ((await page.locator('.need-card').count()) !== 4) failures.push(`${name}: expected 4 need cards`)
+  if ((await page.locator('.need-card').count()) !== 3) failures.push(`${name}: expected 3 focused need cards`)
   if ((await page.locator('.website-card').count()) !== 3) failures.push(`${name}: expected 3 website options`)
-  if ((await page.locator('.package-card').count()) !== 5) failures.push(`${name}: expected 5 packages`)
+  if ((await page.locator('.package-card').count()) !== 3) failures.push(`${name}: expected 3 launch packages`)
   if ((await page.locator('.contact-form [required]').count()) !== 3) failures.push(`${name}: expected 3 simple required fields`)
   if (viewport.width <= 800 && !(await page.locator('.mobile-sticky-cta').isVisible())) failures.push(`${name}: mobile sticky CTA missing`)
 
@@ -82,7 +82,7 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   }
 
   if (fullChecks) {
-    const expectedOrder = ['top', 'needs', 'journey', 'websites', 'automation', 'ads', 'portfolio', 'packages', 'extras', 'process', 'contact']
+    const expectedOrder = ['top', 'portfolio', 'needs', 'journey', 'websites', 'automation', 'ads', 'packages', 'extras', 'process', 'terms', 'why', 'faq', 'contact']
     const positions = await page.evaluate((ids) => ids.map((id) => document.getElementById(id)?.offsetTop ?? -1), expectedOrder)
     if (positions.some((position, index) => position < 0 || (index > 0 && position <= positions[index - 1]))) failures.push(`${name}: section order is incorrect`)
     await page.locator('.automation-option').first().locator('summary').click()
@@ -91,7 +91,7 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
       if (!(await page.locator(selector).count())) failures.push(`${name}: missing external link ${selector}`)
     }
     const ruText = await page.locator('body').textContent()
-    for (const price of ['от €250', 'от €400', 'от €650', 'от €850 + рекламный бюджет', 'от €1,200', 'от €1,800 + рекламный бюджет']) {
+    for (const price of ['от €250', 'от €400', 'от €650', 'от €1,800 + рекламный бюджет']) {
       if (!ruText?.includes(price)) failures.push(`${name}: final RU price missing: ${price}`)
     }
     await page.evaluate(() => { window.open = (url) => { window.__blackvoltOpenedUrl = String(url); return null } })
@@ -111,7 +111,7 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   if (!(await page.locator('h1').first().textContent())?.includes('digital systems')) failures.push(`${name}: English hero content missing`)
   if (fullChecks) {
     const enText = await page.locator('body').textContent()
-    for (const price of ['from €250', 'from €400', 'from €650', 'from €850 + ad budget', 'from €1,200', 'from €1,800 + ad budget']) {
+    for (const price of ['from €250', 'from €400', 'from €650', 'from €1,800 + ad budget']) {
       if (!enText?.includes(price)) failures.push(`${name}: final EN price missing: ${price}`)
     }
   }

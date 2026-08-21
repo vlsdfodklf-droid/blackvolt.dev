@@ -11,14 +11,22 @@ export function CaseStudySection({ t }: { t: Translation }) {
         <div className="case-copy reveal">
           <p className="eyebrow eyebrow--light"><span aria-hidden="true" />{t.caseStudy.eyebrow}</p>
           <h2>{t.caseStudy.title}</h2>
+          <p className="case-intro">{t.caseStudy.intro}</p>
           <div className="case-detail">
             <span>{t.caseStudy.taskLabel}</span>
             <p>{t.caseStudy.task}</p>
           </div>
           <div className="case-detail">
+            <span>{t.caseStudy.approachLabel}</span>
+            <p>{t.caseStudy.approach}</p>
+          </div>
+          <div className="case-detail">
             <span>{t.caseStudy.doneLabel}</span>
             <ul className="check-list">{t.caseStudy.done.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
+          <ul className="case-proof" aria-label={t.caseStudy.eyebrow}>
+            {t.caseStudy.proof.map((item) => <li key={item}>{item}</li>)}
+          </ul>
           <a className="button button--light case-link" href={siteConfig.portfolio.andrewStone.url} target="_blank" rel="noreferrer">{t.caseStudy.link}<ArrowIcon /></a>
         </div>
         <div className="case-media reveal reveal--delay">

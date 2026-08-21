@@ -2,11 +2,11 @@ export const siteConfig = {
   name: 'BlackVolt',
   descriptor: 'Digital Systems & Automation',
   tagline: 'Build. Automate. Grow.',
-  founder: 'Vladislav “Tesla”',
+  founder: 'Vladislav Panchenko',
   domain: 'blackvolt.dev',
   url: 'https://blackvolt.dev',
   contacts: {
-    name: 'Vladislav',
+    name: 'Vladislav Panchenko',
     whatsapp: {
       display: '+380 93 321 41 33',
       raw: '380933214133',

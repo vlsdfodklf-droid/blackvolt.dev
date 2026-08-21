@@ -3,7 +3,8 @@ import { ArrowIcon } from '../components/ArrowIcon'
 import { getPrice, type Locale, type PricingKey } from '../config/pricing'
 import type { Translation } from '../i18n/translations'
 
-const prices: PricingKey[] = ['packageStart', 'packageBusiness', 'packageLead', 'packageAutomation', 'packageFull']
+const packageIndexes = [0, 1, 4] as const
+const prices: PricingKey[] = ['packageStart', 'packageBusiness', 'packageFull']
 
 export function PackagesSection({ locale, t }: { locale: Locale; t: Translation }) {
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 801px)').matches)
@@ -24,8 +25,10 @@ export function PackagesSection({ locale, t }: { locale: Locale; t: Translation 
           <div><h2>{t.packages.title}</h2><p>{t.packages.text}</p></div>
         </header>
         <div className="packages-grid">
-          {t.packages.cards.map((card, index) => (
-            <details className={`package-card reveal${index === 1 || index === 4 ? ' package-card--featured' : ''}`} key={card.name} open={isDesktop}>
+          {packageIndexes.map((cardIndex, index) => {
+            const card = t.packages.cards[cardIndex]
+            return (
+            <details className={`package-card reveal${index === 1 ? ' package-card--featured' : ''}`} key={card.name} open={isDesktop}>
               <summary>
                 <span className="card-index">0{index + 1}</span>
                 <h3>{card.name}</h3><strong className="display-price">{getPrice(prices[index], locale)}</strong>
@@ -39,7 +42,8 @@ export function PackagesSection({ locale, t }: { locale: Locale; t: Translation 
                 <a className="card-link" href="#contact">{t.packages.discuss}<ArrowIcon /></a>
               </div>
             </details>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

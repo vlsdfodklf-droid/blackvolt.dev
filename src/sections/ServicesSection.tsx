@@ -2,8 +2,8 @@ import { ArrowIcon } from '../components/ArrowIcon'
 import { getPrice, type Locale, type PricingKey } from '../config/pricing'
 import type { Translation } from '../i18n/translations'
 
-const prices: PricingKey[] = ['landingPage', 'telegramBasic', 'metaSetup', 'aiFaq']
-const links = ['#websites', '#automation', '#ads', '#automation']
+const prices: PricingKey[] = ['landingPage', 'telegramBasic', 'metaSetup']
+const links = ['#websites', '#automation', '#ads']
 
 export function ServicesSection({ locale, t }: { locale: Locale; t: Translation }) {
   return (
