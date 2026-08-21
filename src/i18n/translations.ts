@@ -7,12 +7,13 @@ export const translations = {
       description: 'Понятные сайты, Telegram и WhatsApp, автоматизация, AI и реклама для заявок и роста бизнеса.',
     },
     nav: { services: 'Услуги', packages: 'Пакеты', portfolio: 'Портфолио', process: 'Как работаем', contact: 'Контакты', cta: 'Обсудить проект', open: 'Открыть меню', close: 'Закрыть меню' },
+    a11y: { skip: 'Перейти к содержимому', home: 'BlackVolt — на главную', navigation: 'Основная навигация', language: 'Язык сайта' },
     hero: {
       eyebrow: 'BLACKVOLT / DIGITAL SYSTEMS & AUTOMATION',
       title: 'Создаём сайты и цифровые системы, которые помогают бизнесу получать заявки.',
       text: 'Сайт, автоматизация, Telegram/WhatsApp, реклама и аналитика — собираем нужные инструменты в одну понятную систему.',
       primary: 'Обсудить проект', secondary: 'Посмотреть работу',
-      note: ['Реальный live-проект', 'Desktop + mobile', 'Доступы остаются у клиента'],
+      note: ['Реальный опубликованный проект', 'Компьютер + телефон', 'Доступы остаются у клиента'],
       flow: ['Реклама', 'Сайт', 'WhatsApp / Telegram', 'Заявка', 'Клиент'],
       flowLabel: 'Путь клиента',
     },
@@ -32,7 +33,7 @@ export const translations = {
       note: 'BlackVolt может собрать как один отдельный элемент, так и всю цепочку.',
     },
     websites: {
-      eyebrow: 'САЙТЫ', title: 'Какой сайт вам нужен?', text: 'Три понятных варианта — от быстрого старта до индивидуального digital-продукта.',
+      eyebrow: 'САЙТЫ', title: 'Какой сайт вам нужен?', text: 'Три понятных варианта — от быстрого старта до индивидуального цифрового продукта.',
       forLabel: 'Для', receive: 'Вы получите', after: 'После запуска',
       cards: [
         { name: 'Лендинг', forText: 'Одной услуги, рекламной кампании или быстрого старта.', points: ['1 продающая страница', 'Адаптация под телефон', 'Форма заявки', 'WhatsApp / Telegram', 'Базовая SEO-настройка'], afterText: 'У вас есть готовая ссылка, которую можно отправлять клиентам и использовать в рекламе.' },
@@ -65,22 +66,22 @@ export const translations = {
     caseStudy: {
       eyebrow: 'LIVE PROJECT', title: 'ANDREW STONE',
       intro: 'Реальный опубликованный проект BlackVolt: действующий сайт, который можно открыть и проверить.',
-      taskLabel: 'Задача', task: 'Создать современное digital-представительство строительной компании и понятно показать услуги и выполненные работы.',
+      taskLabel: 'Задача', task: 'Создать современное онлайн-представительство строительной компании и понятно показать услуги и выполненные работы.',
       approachLabel: 'Подход', approach: 'Собрать спокойную визуальную систему вокруг услуг, портфолио и прямого контакта, сохранив удобство на любом экране.',
       doneLabel: 'Сделано', done: ['корпоративный сайт', 'структура услуг', 'портфолио', 'мобильная версия', 'контакты и заявки'],
-      proof: ['Опубликован в production', 'Desktop + mobile', 'Открытая ссылка'],
+      proof: ['Сайт опубликован и работает', 'Компьютер + телефон', 'Можно открыть сейчас'],
       link: 'Открыть andrystone.com', imageAlt: 'Реальный desktop-сайт строительной компании Andrew Stone',
     },
     packages: {
       eyebrow: 'ГОТОВЫЕ РЕШЕНИЯ', title: 'Готовые варианты запуска',
-      text: 'Три уровня запуска — от первой рабочей страницы до связанной digital-системы.',
+      text: 'Три уровня запуска — от первой рабочей страницы до связанной цифровой системы.',
       forLabel: 'Для', receive: 'Вы получите', after: 'После запуска', timeline: 'Срок', discuss: 'Обсудить пакет',
       cards: [
         { name: 'START', forText: 'Нового бизнеса или одной услуги.', points: ['Готовый лендинг', 'Тексты и структура', 'Мобильная версия', 'Форма заявки', 'WhatsApp / Telegram', 'Подключение домена', 'Базовая аналитика'], afterText: 'Готовая страница для клиентов и рекламы.', timelineText: 'Обычно 5–10 рабочих дней' },
         { name: 'BUSINESS', forText: 'Работающей компании.', points: ['Сайт до 5 страниц', 'Описание услуг', 'Портфолио', 'Google Business', 'WhatsApp / Telegram', 'Базовое SEO', 'Аналитика'], afterText: 'Клиент может найти компанию, понять услуги, посмотреть работы и оставить заявку.', timelineText: 'Обычно 10–20 рабочих дней' },
         { name: 'LEAD GENERATION', forText: 'Бизнеса, которому нужны заявки из рекламы.', points: ['Лендинг', 'Рекламная структура', 'Meta Ads или Google Ads', 'Креативы', 'Форма / WhatsApp', 'Отслеживание заявок'], afterText: 'Работает цепочка: реклама → страница → заявка → аналитика.' },
         { name: 'BUSINESS AUTOMATION', forText: 'Бизнеса, который хочет уменьшить ручную работу.', points: ['Сайт', 'Telegram или WhatsApp bot', 'Автоматический сбор данных', 'AI-функции по задаче', 'Уведомления', 'Аналитика'], afterText: 'Система сама собирает часть информации и передаёт подготовленную заявку.' },
-        { name: 'FULL DIGITAL', forText: 'Комплексного запуска.', points: ['Premium website', 'Боты / автоматизация', 'AI', 'Google Business / SEO', 'Meta / Google Ads', 'Аналитика', 'Интеграции по задаче'], afterText: 'Основные digital-инструменты бизнеса работают как одна система.' },
+        { name: 'FULL DIGITAL', forText: 'Комплексного запуска.', points: ['Premium website', 'Боты / автоматизация', 'AI', 'Google Business / SEO', 'Meta / Google Ads', 'Аналитика', 'Интеграции по задаче'], afterText: 'Основные цифровые инструменты бизнеса работают как одна система.' },
       ],
     },
     extras: {
@@ -110,7 +111,7 @@ export const translations = {
       eyebrow: 'УСЛОВИЯ РАБОТЫ', title: 'Шесть правил без мелкого шрифта',
       text: 'Ключевые условия понятны до старта и одинаково трактуются обеими сторонами.',
       items: [
-        ['Оплата 50/50', '50% перед началом работы и 50% после согласования результата перед production-запуском.'],
+        ['Оплата 50/50', '50% перед началом работы и 50% после согласования результата перед публикацией проекта.'],
         ['Один раунд правок', 'Вы собираете замечания в один список, после чего мы вносим согласованные изменения одним этапом.'],
         ['Ошибки — не правки', 'Технические ошибки в согласованном объёме исправляются без дополнительной оплаты.'],
         ['7 дней поддержки', 'После запуска проверяем работу сайта и исправляем обнаруженные технические ошибки.'],
@@ -152,12 +153,13 @@ export const translations = {
       description: 'Clear websites, Telegram and WhatsApp automation, AI, and advertising built to help businesses receive enquiries.',
     },
     nav: { services: 'Services', packages: 'Packages', portfolio: 'Portfolio', process: 'How we work', contact: 'Contact', cta: 'Discuss a project', open: 'Open menu', close: 'Close menu' },
+    a11y: { skip: 'Skip to content', home: 'BlackVolt — home', navigation: 'Main navigation', language: 'Website language' },
     hero: {
       eyebrow: 'BLACKVOLT / DIGITAL SYSTEMS & AUTOMATION',
       title: 'We build websites and digital systems that help businesses receive enquiries.',
       text: 'Website, automation, Telegram/WhatsApp, advertising, and analytics — the right tools connected into one clear system.',
       primary: 'Discuss a project', secondary: 'View live work',
-      note: ['Real live project', 'Desktop + mobile', 'You keep every key access'],
+      note: ['Real published project', 'Desktop and mobile', 'You keep every key access'],
       flow: ['Advertising', 'Website', 'WhatsApp / Telegram', 'Enquiry', 'Customer'],
       flowLabel: 'Customer journey',
     },
@@ -213,7 +215,7 @@ export const translations = {
       taskLabel: 'Task', task: 'Create a modern digital presence for a construction company and clearly present its services and completed work.',
       approachLabel: 'Approach', approach: 'Build a restrained visual system around services, portfolio, and direct contact while keeping every screen easy to use.',
       doneLabel: 'Delivered', done: ['corporate website', 'service structure', 'portfolio', 'mobile version', 'contacts and enquiries'],
-      proof: ['Live in production', 'Desktop + mobile', 'Public live link'],
+      proof: ['Published and live', 'Desktop and mobile', 'Open it now'],
       link: 'Open andrystone.com', imageAlt: 'The real Andrew Stone construction company desktop website',
     },
     packages: {
@@ -255,7 +257,7 @@ export const translations = {
       eyebrow: 'WORKING TERMS', title: 'Six rules without fine print',
       text: 'The key terms are clear before work begins and mean the same thing to both sides.',
       items: [
-        ['50/50 payment', '50% before work begins and 50% after approval, before the production launch.'],
+        ['50/50 payment', '50% before work begins and 50% after approval, before the website goes live.'],
         ['One revision round', 'You collect feedback into one list, then we implement the agreed changes in one stage.'],
         ['Bugs are not revisions', 'Technical issues within the agreed scope are corrected without an additional fee.'],
         ['7 days of support', 'After launch, we monitor the website and correct any technical issues we find.'],

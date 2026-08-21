@@ -43,7 +43,7 @@ export function ContactSection({ locale, t }: { locale: Locale; t: Translation }
           <div className="form-head"><span>FORM / 001</span><h3>{t.contact.formTitle}</h3></div>
           <div className="form-grid">
             <label><span>{t.contact.fields.name} *</span><input name="name" type="text" autoComplete="name" placeholder={t.contact.placeholders.name} required /></label>
-            <label><span>{t.contact.fields.contact} *</span><input name="contact" type="text" autoComplete="email" placeholder={t.contact.placeholders.contact} required /></label>
+            <label><span>{t.contact.fields.contact} *</span><input name="contact" type="text" autoComplete="off" placeholder={t.contact.placeholders.contact} required /></label>
             <label><span>{t.contact.fields.need} *</span><select name="need" defaultValue="" required><option value="" disabled>{t.contact.select}</option>{t.contact.needs.map((option) => <option value={option} key={option}>{option}</option>)}</select></label>
             <label><span>{t.contact.fields.business}</span><input name="business" type="text" autoComplete="organization" placeholder={t.contact.placeholders.business} /></label>
             <label className="field-full"><span>{t.contact.fields.budget}</span><select name="budget" defaultValue=""><option value="">{t.contact.fields.budget}</option>{budgetRanges[locale].map((option) => <option value={option} key={option}>{option}</option>)}</select></label>

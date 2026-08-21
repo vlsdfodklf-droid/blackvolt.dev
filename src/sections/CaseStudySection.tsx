@@ -2,7 +2,12 @@ import { ArrowIcon } from '../components/ArrowIcon'
 import { siteConfig } from '../config/site'
 import type { Translation } from '../i18n/translations'
 import desktopHome from '../assets/portfolio/andrew-stone/desktop-homepage.jpg'
+import desktopHome480 from '../assets/portfolio/andrew-stone/desktop-homepage-480.webp'
+import desktopHome800 from '../assets/portfolio/andrew-stone/desktop-homepage-800.webp'
+import desktopHome1200 from '../assets/portfolio/andrew-stone/desktop-homepage-1200.webp'
 import mobileHome from '../assets/portfolio/andrew-stone/mobile-homepage.jpg'
+import mobileHome250 from '../assets/portfolio/andrew-stone/mobile-homepage-250.webp'
+import mobileHome390 from '../assets/portfolio/andrew-stone/mobile-homepage-390.webp'
 
 export function CaseStudySection({ t }: { t: Translation }) {
   return (
@@ -31,10 +36,20 @@ export function CaseStudySection({ t }: { t: Translation }) {
         </div>
         <div className="case-media reveal reveal--delay">
           <figure className="portfolio-desktop-frame">
-            <img src={desktopHome} alt={t.caseStudy.imageAlt} width="1440" height="900" loading="lazy" />
+            <picture>
+              <source
+                type="image/webp"
+                srcSet={`${desktopHome480} 480w, ${desktopHome800} 800w, ${desktopHome1200} 1200w`}
+                sizes="(max-width: 800px) calc(100vw - 34px), (max-width: 1440px) 55vw, 760px"
+              />
+              <img src={desktopHome} alt={t.caseStudy.imageAlt} width="1440" height="900" loading="lazy" decoding="async" />
+            </picture>
           </figure>
           <figure className="portfolio-mobile-frame">
-            <img src={mobileHome} alt="" width="390" height="844" loading="lazy" aria-hidden="true" />
+            <picture>
+              <source type="image/webp" srcSet={`${mobileHome250} 250w, ${mobileHome390} 390w`} sizes="(max-width: 800px) 250px, 18vw" />
+              <img src={mobileHome} alt="" width="390" height="844" loading="lazy" decoding="async" aria-hidden="true" />
+            </picture>
           </figure>
         </div>
       </div>

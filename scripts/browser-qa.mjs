@@ -10,10 +10,10 @@ const failures = []
 const results = []
 
 async function inspect(name, viewport, screenshot, fullChecks = false) {
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1 })
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' })
   const page = await context.newPage()
   const errors = []
-  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('console', (message) => { if (message.type() === 'error' || message.type() === 'warning') errors.push(`${message.type()}: ${message.text()}`) })
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('requestfailed', (request) => errors.push(`Request failed: ${request.url()}`))
   const response = await page.goto(baseUrl, { waitUntil: 'networkidle' })
@@ -43,7 +43,7 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   if ((await page.locator('.website-card').count()) !== 3) failures.push(`${name}: expected 3 website options`)
   if ((await page.locator('.package-card').count()) !== 3) failures.push(`${name}: expected 3 launch packages`)
   if ((await page.locator('.contact-form [required]').count()) !== 3) failures.push(`${name}: expected 3 simple required fields`)
-  if (viewport.width <= 800 && !(await page.locator('.mobile-sticky-cta').isVisible())) failures.push(`${name}: mobile sticky CTA missing`)
+  if (await page.locator('.mobile-sticky-cta').count()) failures.push(`${name}: obsolete fixed mobile CTA is present`)
 
   if ((await portfolioImages.count()) !== 2) failures.push(`${name}: portfolio should contain exactly desktop and mobile screenshots`)
   for (let index = 0; index < await portfolioImages.count(); index += 1) {
@@ -119,6 +119,7 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
 }
 
 await inspect('desktop-1920x1080', { width: 1920, height: 1080 }, '/tmp/blackvolt-portfolio-1920.png')
+await inspect('desktop-1536x864', { width: 1536, height: 864 }, '/tmp/blackvolt-portfolio-1536.png')
 await inspect('desktop-1440x900', { width: 1440, height: 900 }, '/tmp/blackvolt-portfolio-1440.png', true)
 await inspect('desktop-1366x768', { width: 1366, height: 768 }, '/tmp/blackvolt-portfolio-1366.png')
 await inspect('desktop-1280x720', { width: 1280, height: 720 }, '/tmp/blackvolt-portfolio-1280.png')
@@ -126,10 +127,48 @@ await inspect('mobile-430x932', { width: 430, height: 932 }, '/tmp/blackvolt-por
 await inspect('mobile-390x844', { width: 390, height: 844 }, '/tmp/blackvolt-portfolio-390.png', true)
 await inspect('mobile-375x812', { width: 375, height: 812 }, '/tmp/blackvolt-portfolio-375.png')
 
+for (const id of ['portfolio', 'contact']) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+  const page = await context.newPage()
+  await page.goto(`${baseUrl}/#${id}`, { waitUntil: 'networkidle' })
+  await page.waitForTimeout(250)
+  const fresh = await page.evaluate((targetId) => ({ scrollY, top: document.getElementById(targetId)?.getBoundingClientRect().top }), id)
+  if (fresh.scrollY < 1 || fresh.top === undefined || fresh.top < 67 || fresh.top > 74) failures.push(`fresh #${id}: incorrect position ${JSON.stringify(fresh)}`)
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.waitForTimeout(250)
+  const refreshed = await page.evaluate((targetId) => ({ scrollY, top: document.getElementById(targetId)?.getBoundingClientRect().top }), id)
+  if (refreshed.scrollY < 1 || refreshed.top === undefined || refreshed.top < 67 || refreshed.top > 74) failures.push(`refresh #${id}: incorrect position ${JSON.stringify(refreshed)}`)
+  await context.close()
+}
+
+const contextNavigation = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' })
+const pageNavigation = await contextNavigation.newPage()
+await pageNavigation.goto(baseUrl, { waitUntil: 'networkidle' })
+if (!(await pageNavigation.locator('.menu-toggle').isVisible())) failures.push('1024px header: menu toggle is missing')
+await pageNavigation.locator('.menu-toggle').focus()
+await pageNavigation.keyboard.press('Enter')
+if (!(await pageNavigation.locator('#main-navigation').isVisible())) failures.push('1024px header: keyboard did not open navigation')
+await pageNavigation.keyboard.press('Escape')
+if (await pageNavigation.locator('#main-navigation').isVisible()) failures.push('1024px header: Escape did not close navigation')
+await contextNavigation.close()
+
+const contextHistory = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+const pageHistory = await contextHistory.newPage()
+await pageHistory.goto(baseUrl, { waitUntil: 'networkidle' })
+await pageHistory.evaluate(() => document.querySelector('a[href="#portfolio"]')?.click())
+await pageHistory.evaluate(() => document.querySelector('a[href="#contact"]')?.click())
+await pageHistory.goBack({ waitUntil: 'load' })
+await pageHistory.waitForTimeout(150)
+if (await pageHistory.evaluate(() => location.hash !== '#portfolio' || Math.abs((document.getElementById('portfolio')?.getBoundingClientRect().top ?? 999) - 70) > 4)) failures.push('history: Back did not restore #portfolio')
+await pageHistory.goForward({ waitUntil: 'load' })
+await pageHistory.waitForTimeout(150)
+if (await pageHistory.evaluate(() => location.hash !== '#contact' || Math.abs((document.getElementById('contact')?.getBoundingClientRect().top ?? 999) - 70) > 4)) failures.push('history: Forward did not restore #contact')
+await contextHistory.close()
+
 const context404 = await browser.newContext({ viewport: { width: 1024, height: 768 } })
 const page404 = await context404.newPage()
-await page404.goto(`${baseUrl}/missing-page`, { waitUntil: 'networkidle' })
-if (!(await page404.locator('main.not-found').isVisible())) failures.push('404: custom not-found view missing')
+await page404.goto(`${baseUrl}/404.html`, { waitUntil: 'networkidle' })
+if (!(await page404.getByRole('heading', { name: 'Страница не найдена' }).isVisible())) failures.push('404: static branded page missing')
 await context404.close()
 await browser.close()
 

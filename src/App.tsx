@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { animate, inView } from 'motion'
-import { motion } from 'motion/react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { ScrollProgress } from './components/ScrollProgress'
@@ -29,16 +28,43 @@ const initialLocale = (): Locale => {
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(initialLocale)
-  const [showMobileCta, setShowMobileCta] = useState(false)
   const t = getTranslation(locale)
   const isKnownPath = ['/', '/index.html'].includes(window.location.pathname)
 
   useEffect(() => {
-    const updateMobileCta = () => setShowMobileCta(window.scrollY > window.innerHeight * 0.8)
-    updateMobileCta()
-    window.addEventListener('scroll', updateMobileCta, { passive: true })
-    return () => window.removeEventListener('scroll', updateMobileCta)
-  }, [])
+    if (!isKnownPath) return
+
+    let frame = 0
+    const scrollToHash = () => {
+      const rawHash = window.location.hash.slice(1)
+      if (!rawHash) return
+
+      let id = rawHash
+      try { id = decodeURIComponent(rawHash) } catch { /* Keep the literal hash when it is malformed. */ }
+
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(() => {
+        const target = document.getElementById(id)
+        if (!target) return
+        const root = document.documentElement
+        const previousBehavior = root.style.scrollBehavior
+        root.style.scrollBehavior = 'auto'
+        target.scrollIntoView({ block: 'start' })
+        root.style.scrollBehavior = previousBehavior
+      })
+    }
+
+    scrollToHash()
+    window.addEventListener('hashchange', scrollToHash)
+    window.addEventListener('popstate', scrollToHash)
+    window.addEventListener('pageshow', scrollToHash)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', scrollToHash)
+      window.removeEventListener('popstate', scrollToHash)
+      window.removeEventListener('pageshow', scrollToHash)
+    }
+  }, [isKnownPath])
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -73,6 +99,7 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main">{t.a11y.skip}</a>
       <Header locale={locale} onLocaleChange={setLocale} t={t} />
       <ScrollProgress />
       <main id="main">
@@ -91,16 +118,6 @@ export default function App() {
         <FaqSection t={t} />
         <ContactSection locale={locale} t={t} />
       </main>
-      <motion.a
-        className="mobile-sticky-cta"
-        href="#contact"
-        initial={false}
-        animate={showMobileCta ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        style={{ pointerEvents: showMobileCta ? 'auto' : 'none' }}
-      >
-        {t.nav.cta}
-      </motion.a>
       <Footer t={t} />
     </>
   )
