@@ -29,11 +29,16 @@ export const translations = {
     },
     journey: {
       eyebrow: 'ОТ ИНТЕРЕСА ДО КОНТАКТА', title: 'Не просто сайт — понятный путь до заявки',
-      steps: ['Клиент видит рекламу или находит вас в Google', 'Переходит на понятный сайт', 'Оставляет заявку или пишет в WhatsApp / Telegram', 'Вы получаете контакт и продолжаете продажу'],
+      steps: [
+        { title: 'Клиент находит вас', text: 'Через рекламу или поиск Google.' },
+        { title: 'Переходит на сайт', text: 'Знакомится с понятным предложением.' },
+        { title: 'Оставляет заявку', text: 'Или пишет в WhatsApp / Telegram.' },
+        { title: 'Вы получаете контакт', text: 'И продолжаете продажу.' },
+      ],
       note: 'BlackVolt может собрать как один отдельный элемент, так и всю цепочку.',
     },
     websites: {
-      eyebrow: 'САЙТЫ', title: 'Какой сайт вам нужен?', text: 'Три понятных варианта — от быстрого старта до индивидуального цифрового продукта.',
+      eyebrow: 'САЙТЫ', title: 'Какой сайт вам нужен?', text: 'Четыре варианта — от быстрого старта до полноценного онлайн-магазина.',
       forLabel: 'Для', receive: 'Вы получите', after: 'После запуска',
       cards: [
         { name: 'Лендинг', forText: 'Одной услуги, рекламной кампании или быстрого старта.', points: ['1 продающая страница', 'Адаптация под телефон', 'Форма заявки', 'WhatsApp / Telegram', 'Базовая SEO-настройка'], afterText: 'У вас есть готовая ссылка, которую можно отправлять клиентам и использовать в рекламе.' },
@@ -74,7 +79,7 @@ export const translations = {
     },
     packages: {
       eyebrow: 'ГОТОВЫЕ РЕШЕНИЯ', title: 'Готовые варианты запуска',
-      text: 'Три уровня запуска — от первой рабочей страницы до связанной цифровой системы.',
+      text: 'Три уровня запуска — от первой рабочей страницы до связанной цифровой системы.', recommended: 'Рекомендуем',
       forLabel: 'Для', receive: 'Вы получите', after: 'После запуска', timeline: 'Срок', discuss: 'Обсудить пакет',
       cards: [
         { name: 'START', forText: 'Нового бизнеса или одной услуги.', points: ['Готовый лендинг', 'Тексты и структура', 'Мобильная версия', 'Форма заявки', 'WhatsApp / Telegram', 'Подключение домена', 'Базовая аналитика'], afterText: 'Готовая страница для клиентов и рекламы.', timelineText: 'Обычно 5–10 рабочих дней' },
@@ -135,13 +140,13 @@ export const translations = {
       text: 'BlackVolt создан для того, чтобы помогать бизнесу использовать сайты, автоматизацию, AI и рекламу как практичные инструменты, а не как набор сложных технологий.',
     },
     contact: {
-      eyebrow: 'НАЧАТЬ ПРОЕКТ', title: 'Расскажите, чем занимается ваш бизнес — мы предложим подходящий вариант.',
-      text: 'Не нужно разбираться в технологиях. Достаточно описать задачу: нужен сайт, больше заявок, автоматизация или реклама.',
+      eyebrow: 'НАЧАТЬ ПРОЕКТ', title: 'Расскажите о задаче — предложим подходящее решение.',
+      text: 'Сайт, автоматизация, реклама или комплексная система — коротко опишите задачу, и мы предложим подходящий вариант.',
       direct: 'Написать напрямую', formTitle: 'Коротко о задаче',
       fields: { name: 'Имя', contact: 'Контакт', business: 'Компания', need: 'Что нужно', budget: 'Бюджет', comment: 'Комментарий' },
       placeholders: { name: 'Как к вам обращаться', contact: 'Телефон, email или @username', business: 'Название или сфера бизнеса', comment: 'Коротко опишите задачу' },
       select: 'Выберите задачу', needs: ['Сайт', 'Бот / автоматизация', 'Реклама', 'AI для бизнеса', 'Нужна консультация'],
-      submit: 'Обсудить проект в WhatsApp', privacy: 'Форма подготовит сообщение и откроет WhatsApp. Данные не отправляются на сторонний сервер.',
+      submit: 'Отправить запрос в WhatsApp', privacy: 'Форма подготовит сообщение и откроет WhatsApp. Данные не отправляются на сторонний сервер.',
       messageTitle: 'Новая заявка с blackvolt.dev', validation: 'Пожалуйста, заполните обязательные поля.',
     },
     footer: { line: 'Сайты и цифровые системы для бизнеса.', rights: 'Все права защищены.', top: 'Наверх' },
@@ -175,11 +180,16 @@ export const translations = {
     },
     journey: {
       eyebrow: 'FROM INTEREST TO CONTACT', title: 'Not just a website — a clear path to an enquiry',
-      steps: ['A customer sees an ad or finds you on Google', 'Visits a clear website', 'Leaves an enquiry or writes in WhatsApp / Telegram', 'You receive the contact and continue the sale'],
+      steps: [
+        { title: 'A customer finds you', text: 'Through an ad or Google search.' },
+        { title: 'Visits the website', text: 'Sees a clear and focused offer.' },
+        { title: 'Leaves an enquiry', text: 'Or messages via WhatsApp / Telegram.' },
+        { title: 'You receive the contact', text: 'And continue the sale.' },
+      ],
       note: 'BlackVolt can build one individual element or the complete journey.',
     },
     websites: {
-      eyebrow: 'WEBSITES', title: 'Which website do you need?', text: 'Three clear options — from a fast launch to a bespoke digital product.',
+      eyebrow: 'WEBSITES', title: 'Which website do you need?', text: 'Four options — from a quick launch to a complete online store.',
       forLabel: 'For', receive: 'You receive', after: 'After launch',
       cards: [
         { name: 'Landing page', forText: 'One service, an advertising campaign, or a quick launch.', points: ['1 sales-focused page', 'Mobile adaptation', 'Enquiry form', 'WhatsApp / Telegram', 'Basic SEO setup'], afterText: 'You have a ready link to send to customers and use in advertising.' },
@@ -220,7 +230,7 @@ export const translations = {
     },
     packages: {
       eyebrow: 'READY SOLUTIONS', title: 'Ready launch options',
-      text: 'Three launch levels — from the first working page to a connected digital system.',
+      text: 'Three launch levels — from the first working page to a connected digital system.', recommended: 'Recommended',
       forLabel: 'For', receive: 'You receive', after: 'After launch', timeline: 'Timeline', discuss: 'Discuss package',
       cards: [
         { name: 'START', forText: 'A new business or one service.', points: ['Ready landing page', 'Copy and structure', 'Mobile version', 'Enquiry form', 'WhatsApp / Telegram', 'Domain connection', 'Basic analytics'], afterText: 'A ready page for customers and advertising.', timelineText: 'Usually 5–10 business days' },
@@ -281,13 +291,13 @@ export const translations = {
       text: 'BlackVolt was created to help businesses use websites, automation, AI, and advertising as practical tools — not as a collection of complicated technologies.',
     },
     contact: {
-      eyebrow: 'START A PROJECT', title: 'Tell us what your business does — we will suggest the right option.',
-      text: 'You do not need to understand the technology. Simply describe the task: a website, more enquiries, automation, or advertising.',
+      eyebrow: 'START A PROJECT', title: 'Tell us about the task — we’ll suggest the right solution.',
+      text: 'A website, automation, advertising, or a connected system — briefly describe the task and we’ll suggest the right option.',
       direct: 'Message directly', formTitle: 'Tell us about the task',
       fields: { name: 'Name', contact: 'Contact', business: 'Company', need: 'What you need', budget: 'Budget', comment: 'Comment' },
       placeholders: { name: 'How should we address you?', contact: 'Phone, email, or @username', business: 'Company name or business type', comment: 'Briefly describe the task' },
       select: 'Choose a task', needs: ['Website', 'Bot / automation', 'Advertising', 'AI for business', 'I need advice'],
-      submit: 'Discuss the project in WhatsApp', privacy: 'The form prepares a message and opens WhatsApp. Your data is not sent to another server.',
+      submit: 'Send request via WhatsApp', privacy: 'The form prepares a message and opens WhatsApp. Your data is not sent to another server.',
       messageTitle: 'New enquiry from blackvolt.dev', validation: 'Please complete the required fields.',
     },
     footer: { line: 'Websites and digital systems for business.', rights: 'All rights reserved.', top: 'Back to top' },

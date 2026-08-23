@@ -31,12 +31,10 @@ export function ContactSection({ locale, t }: { locale: Locale; t: Translation }
         <div className="contact-copy reveal">
           <p className="eyebrow eyebrow--light"><span aria-hidden="true" />{t.contact.eyebrow}</p>
           <h2>{t.contact.title}</h2><p>{t.contact.text}</p>
-          <a className="button button--primary contact-primary" href={siteConfig.contacts.whatsapp.url} target="_blank" rel="noreferrer">{t.contact.submit}<ArrowIcon /></a>
           <div className="direct-contacts">
             <span>{t.contact.direct}</span>
             <a href={siteConfig.contacts.whatsapp.url} target="_blank" rel="noreferrer"><small>WhatsApp</small>{siteConfig.contacts.whatsapp.display}<ArrowIcon /></a>
             <a href={siteConfig.contacts.telegram.url} target="_blank" rel="noreferrer"><small>Telegram</small>{siteConfig.contacts.telegram.display}<ArrowIcon /></a>
-            <a href={siteConfig.url}><small>Website</small>{siteConfig.domain}<ArrowIcon /></a>
           </div>
         </div>
         <form className="contact-form reveal" onSubmit={submit} noValidate>

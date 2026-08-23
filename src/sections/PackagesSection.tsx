@@ -31,6 +31,7 @@ export function PackagesSection({ locale, t }: { locale: Locale; t: Translation 
             <details className={`package-card reveal${index === 1 ? ' package-card--featured' : ''}`} key={card.name} open={isDesktop}>
               <summary>
                 <span className="card-index">0{index + 1}</span>
+                {index === 1 && <span className="package-recommended">{t.packages.recommended}</span>}
                 <h3>{card.name}</h3><strong className="display-price">{getPrice(prices[index], locale)}</strong>
                 <p><b>{t.packages.forLabel}:</b> {card.forText}</p><i aria-hidden="true">+</i>
               </summary>
@@ -38,7 +39,11 @@ export function PackagesSection({ locale, t }: { locale: Locale; t: Translation 
                 <span className="mini-label">{t.packages.receive}</span>
                 <ul className="check-list">{card.points.map((point) => <li key={point}>{point}</li>)}</ul>
                 <div className="outcome-box"><span>{t.packages.after}</span><p>{card.afterText}</p></div>
-                {'timelineText' in card && card.timelineText && <p className="package-timeline"><b>{t.packages.timeline}:</b> {card.timelineText}</p>}
+                <p className={`package-timeline${'timelineText' in card && card.timelineText ? '' : ' package-timeline--empty'}`}>
+                  {'timelineText' in card && card.timelineText
+                    ? <><b>{t.packages.timeline}:</b> {card.timelineText}</>
+                    : <span aria-hidden="true">&nbsp;</span>}
+                </p>
                 <a className="card-link" href="#contact">{t.packages.discuss}<ArrowIcon /></a>
               </div>
             </details>

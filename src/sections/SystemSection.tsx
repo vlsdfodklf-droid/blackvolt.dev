@@ -9,7 +9,7 @@ export function JourneySection({ t }: { t: Translation }) {
           <div><h2>{t.journey.title}</h2></div>
         </header>
         <ol className="journey-flow reveal">
-          {t.journey.steps.map((step, index) => <li key={step}><span>{index + 1}</span><p>{step}</p></li>)}
+          {t.journey.steps.map((step, index) => <li key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{step.title}</strong><p>{step.text}</p></div></li>)}
         </ol>
         <p className="journey-note reveal">{t.journey.note}</p>
       </div>
