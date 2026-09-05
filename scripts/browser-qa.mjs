@@ -51,6 +51,17 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
     if (!(await portfolioImages.nth(index).evaluate((image) => image.complete && image.naturalWidth > 0))) failures.push(`${name}: portfolio image ${index + 1} did not load`)
   }
 
+  if (viewport.width <= 520) {
+    const packagesToProcessGap = await page.evaluate(() => {
+      const packageCard = document.querySelector('.packages-grid .package-card:last-child')
+      const processEyebrow = document.querySelector('.process-section .eyebrow')
+      if (!packageCard || !processEyebrow) return null
+      return Math.round(processEyebrow.getBoundingClientRect().top - packageCard.getBoundingClientRect().bottom)
+    })
+    if (packagesToProcessGap === null) failures.push(`${name}: packages/process transition elements missing`)
+    else if (packagesToProcessGap > 150) failures.push(`${name}: packages/process mobile gap is too large (${packagesToProcessGap}px)`)
+  }
+
   const portfolioLayout = await page.evaluate(() => {
     const section = document.querySelector('#portfolio')
     const copy = document.querySelector('.case-copy')

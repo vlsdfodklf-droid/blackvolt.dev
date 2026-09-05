@@ -2359,7 +2359,7 @@ body {
 
 @media (max-width: 800px) {
   :root {
-    --chapter-fade: 180px;
+    --chapter-fade: 120px;
     --type-section: clamp(35px, 9.2vw, 40px);
     --type-card: clamp(23px, 6.2vw, 27px);
     --type-lead: 19px;
@@ -2367,6 +2367,20 @@ body {
     --type-secondary: 17px;
     --type-label: 15px;
     --type-index: 17px;
+  }
+
+  main > .case-section,
+  main > .websites-section,
+  main > .packages-section,
+  main > .faq-section {
+    padding-bottom: var(--chapter-fade);
+  }
+
+  main > .needs-section,
+  main > .automation-section,
+  main > .process-section,
+  main > .contact-section {
+    padding-top: 52px;
   }
 
   .section-head { margin-bottom: 40px; }
@@ -2420,7 +2434,13 @@ body {
 }
 
 @media (max-width: 520px) {
-  :root { --chapter-fade: 156px; }
+  :root { --chapter-fade: 96px; }
+  main > .needs-section,
+  main > .automation-section,
+  main > .process-section,
+  main > .contact-section {
+    padding-top: 36px;
+  }
   .need-card,
   .website-card,
   .ad-card,
