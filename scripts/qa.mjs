@@ -128,7 +128,7 @@ if (appSource.includes('mobile-sticky-cta')) failures.push('Obsolete fixed mobil
 for (const marker of ["addEventListener('hashchange'", "addEventListener('popstate'", 'scrollIntoView']) {
   if (!appSource.includes(marker)) failures.push(`Hash navigation handler missing: ${marker}`)
 }
-for (const id of ['top', 'needs', 'journey', 'websites', 'automation', 'ads', 'portfolio', 'packages', 'extras', 'process', 'contact', 'main']) {
+for (const id of ['top', 'needs', 'journey', 'websites', 'automation', 'ads', 'portfolio', 'service-guide', 'packages', 'process', 'contact', 'main']) {
   if (!appSource.includes(`id="${id}"`)) failures.push(`Missing navigation target: #${id}`)
 }
 
@@ -137,7 +137,8 @@ for (const phrase of [
   'Не просто сайт — понятный путь до заявки',
   'Что значит «автоматизация» на практике?',
   'Реклама должна приводить не просмотры, а обращения',
-  'Расскажите, чем занимается ваш бизнес',
+  'Полный план услуг: что мы делаем и что вы получаете',
+  'Расскажите о задаче — предложим подходящее решение.',
 ]) {
   if (!appSource.includes(phrase)) failures.push(`Missing client-first phrase: ${phrase}`)
 }

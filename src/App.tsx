@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { animate, inView } from 'motion'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { PageCodeField } from './components/PageCodeField'
 import { ScrollProgress } from './components/ScrollProgress'
 import type { Locale } from './config/pricing'
 import { getTranslation } from './i18n/translations'
@@ -18,7 +19,7 @@ import { WhySection } from './sections/WhySection'
 import { WebsitesSection } from './sections/WebsitesSection'
 import { AutomationSection } from './sections/AutomationSection'
 import { AdsSection } from './sections/AdsSection'
-import { ExtrasSection } from './sections/ExtrasSection'
+import { ServiceGuideSection } from './sections/ServiceGuideSection'
 import { TermsSection } from './sections/TermsSection'
 
 const initialLocale = (): Locale => {
@@ -46,6 +47,7 @@ export default function App() {
       frame = window.requestAnimationFrame(() => {
         const target = document.getElementById(id)
         if (!target) return
+        if (target instanceof HTMLDetailsElement) target.open = true
         const root = document.documentElement
         const previousBehavior = root.style.scrollBehavior
         root.style.scrollBehavior = 'auto'
@@ -102,6 +104,7 @@ export default function App() {
       <a className="skip-link" href="#main">{t.a11y.skip}</a>
       <Header locale={locale} onLocaleChange={setLocale} t={t} />
       <ScrollProgress />
+      <PageCodeField />
       <main id="main">
         <HeroSection locale={locale} t={t} />
         <CaseStudySection t={t} />
@@ -110,8 +113,8 @@ export default function App() {
         <WebsitesSection locale={locale} t={t} />
         <AutomationSection locale={locale} t={t} />
         <AdsSection locale={locale} t={t} />
+        <ServiceGuideSection locale={locale} t={t} />
         <PackagesSection locale={locale} t={t} />
-        <ExtrasSection locale={locale} t={t} />
         <ProcessSection t={t} />
         <TermsSection t={t} />
         <WhySection t={t} />

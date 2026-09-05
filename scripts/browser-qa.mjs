@@ -40,8 +40,9 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   if (dimensions.width > dimensions.viewport + 1) failures.push(`${name}: horizontal overflow ${dimensions.width}px > ${dimensions.viewport}px`)
   if (errors.length) failures.push(`${name}: browser errors: ${errors.join(' | ')}`)
   if ((await page.locator('.need-card').count()) !== 3) failures.push(`${name}: expected 3 focused need cards`)
-  if ((await page.locator('.website-card').count()) !== 3) failures.push(`${name}: expected 3 website options`)
+  if ((await page.locator('.website-card').count()) !== 4) failures.push(`${name}: expected 4 website options`)
   if ((await page.locator('.package-card').count()) !== 3) failures.push(`${name}: expected 3 launch packages`)
+  if ((await page.locator('.guide-service').count()) !== 28) failures.push(`${name}: expected 28 detailed services`)
   if ((await page.locator('.contact-form [required]').count()) !== 3) failures.push(`${name}: expected 3 simple required fields`)
   if (await page.locator('.mobile-sticky-cta').count()) failures.push(`${name}: obsolete fixed mobile CTA is present`)
 
@@ -82,11 +83,12 @@ async function inspect(name, viewport, screenshot, fullChecks = false) {
   }
 
   if (fullChecks) {
-    const expectedOrder = ['top', 'portfolio', 'needs', 'journey', 'websites', 'automation', 'ads', 'packages', 'extras', 'process', 'terms', 'why', 'faq', 'contact']
+    const expectedOrder = ['top', 'portfolio', 'needs', 'journey', 'websites', 'automation', 'ads', 'service-guide', 'packages', 'process', 'terms', 'why', 'faq', 'contact']
     const positions = await page.evaluate((ids) => ids.map((id) => document.getElementById(id)?.offsetTop ?? -1), expectedOrder)
     if (positions.some((position, index) => position < 0 || (index > 0 && position <= positions[index - 1]))) failures.push(`${name}: section order is incorrect`)
-    await page.locator('.automation-option').first().locator('summary').click()
-    if (!(await page.locator('.automation-option').first().locator('p').isVisible())) failures.push(`${name}: automation details did not open`)
+    const firstAutomation = page.locator('.automation-option').first()
+    if (!(await firstAutomation.evaluate((element) => element.open))) await firstAutomation.locator('summary').click()
+    if (!(await firstAutomation.locator('.automation-option-body').isVisible())) failures.push(`${name}: automation details did not open`)
     for (const selector of ['a[href^="https://wa.me/"]', 'a[href^="https://t.me/"]', 'a[href="https://andrystone.com"]']) {
       if (!(await page.locator(selector).count())) failures.push(`${name}: missing external link ${selector}`)
     }

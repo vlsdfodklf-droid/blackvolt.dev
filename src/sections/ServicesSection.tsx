@@ -25,6 +25,16 @@ export function ServicesSection({ locale, t }: { locale: Locale; t: Translation 
             </article>
           ))}
         </div>
+        <div className="needs-guide reveal">
+          <div>
+            <strong>{t.needs.guideTitle}</strong>
+            <p>{t.needs.guideText}</p>
+          </div>
+          <a className="button button--primary" href="#service-guide">
+            {t.needs.guideCta}
+            <ArrowIcon />
+          </a>
+        </div>
       </div>
     </section>
   )

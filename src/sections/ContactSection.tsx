@@ -33,8 +33,9 @@ export function ContactSection({ locale, t }: { locale: Locale; t: Translation }
           <h2>{t.contact.title}</h2><p>{t.contact.text}</p>
           <div className="direct-contacts">
             <span>{t.contact.direct}</span>
-            <a href={siteConfig.contacts.whatsapp.url} target="_blank" rel="noreferrer"><small>WhatsApp</small>{siteConfig.contacts.whatsapp.display}<ArrowIcon /></a>
-            <a href={siteConfig.contacts.telegram.url} target="_blank" rel="noreferrer"><small>Telegram</small>{siteConfig.contacts.telegram.display}<ArrowIcon /></a>
+            <p className="contact-call-note">{t.contact.callNote}</p>
+            <a href={siteConfig.contacts.whatsapp.url} target="_blank" rel="noreferrer"><small>{t.contact.channels.whatsapp}</small>{siteConfig.contacts.whatsapp.display}<ArrowIcon /></a>
+            <a href={siteConfig.contacts.telegram.url} target="_blank" rel="noreferrer"><small>{t.contact.channels.telegram}</small>{siteConfig.contacts.telegram.display}<ArrowIcon /></a>
           </div>
         </div>
         <form className="contact-form reveal" onSubmit={submit} noValidate>
